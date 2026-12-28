@@ -1,10 +1,10 @@
 // Age confirmation
 const ageGate = document.getElementById('ageGate');
-const confirmed = sessionStorage.getItem('exclusiveMembershipAdultConfirmed') === 'yes';
+const confirmed = sessionStorage.getItem('studyMaterialAdultConfirmed') === 'yes';
 if (confirmed) { ageGate.hidden = true; document.body.classList.remove('age-locked'); }
 else { ageGate.hidden = false; document.body.classList.add('age-locked'); }
 document.getElementById('confirmAdult').addEventListener('click', () => {
-  sessionStorage.setItem('exclusiveMembershipAdultConfirmed', 'yes');
+  sessionStorage.setItem('studyMaterialAdultConfirmed', 'yes');
   ageGate.hidden = true; document.body.classList.remove('age-locked');
 });
 document.getElementById('leaveSite').addEventListener('click', () => {

@@ -7,7 +7,7 @@
 <title>Exclusive Membership | Private Collection</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=merged-v1">
+<link rel="stylesheet" href="style.css?v=merged-v2">
 </head>
 <body>
 <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
@@ -216,30 +216,42 @@
 <div class="video-modal" id="videoModal" aria-hidden="true"><button class="video-modal-close" id="videoModalClose" type="button" aria-label="Close video">×</button><div class="video-modal-inner"><video id="previewVideo" controls playsinline preload="metadata"></video><p id="videoModalCaption"></p></div></div>
 <footer id="footer"><a class="logo small-logo" href="#home"><span class="logo-symbol">E<span>X</span></span><span>EXCLUSIVE<em>MEMBERSHIP</em></span></a><p>PRIVATE COLLECTION <b>·</b> 7-DAY MEMBERSHIP <b>·</b> 18+ ONLY</p><span>© EXCLUSIVE MEMBERSHIP</span></footer>
 <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button><button class="lightbox-arrow prev" id="lightboxPrev" aria-label="Previous item">‹</button><img id="lightboxImage" src="" alt="Expanded membership preview"><video id="lightboxVideo" controls playsinline preload="metadata" hidden></video><button class="lightbox-arrow next" id="lightboxNext" aria-label="Next item">›</button><div class="lightbox-caption" id="lightboxCaption"></div></div>
-<div class="modal" id="paymentModal" aria-hidden="true"><div class="modal-card qr-gateway-card">
+<div class="modal" id="reviewModal" aria-hidden="true"><div class="modal-card">
+  <button class="modal-close" data-close="reviewModal" aria-label="Close popup">×</button>
+  <span class="eyebrow">ORDER SUMMARY</span>
+  <h2>Review your <i>folders.</i></h2>
+  <div class="modal-folder-list" id="modalFolderList"></div>
+  <div class="modal-total"><span>SELECTED</span><b id="reviewCount">0 folders</b></div>
+  <div class="modal-total"><span>ESTIMATED TOTAL</span><b id="reviewTotal">₹0</b></div>
+  <button type="button" class="modal-primary" id="toDetails">CONTINUE TO PAYMENT <span>↗</span></button>
+</div></div>
+<div class="modal" id="paymentModal" aria-hidden="true"><div class="modal-card payment-modal-card">
   <button class="modal-close" data-close="paymentModal" aria-label="Close payment popup">×</button>
-  <h2 class="qr-gw-title">Scan QR and Pay</h2>
-  <div class="qr-gw-grid">
-    <div class="qr-gw-left">
-      <div class="qr-gw-box">
-        <span class="qr-gw-amount-label">AMOUNT</span>
-        <b class="qr-gw-amount">₹<span id="payAmount">100</span></b>
-        <div class="qr-gw-img-wrap">
-          <img src="upi.png" alt="UPI QR code">
-        </div>
-        <div class="qr-gw-order-id">Order ID: <b id="currentOrderId">SM-XXXXXX</b></div>
-        <div class="qr-gw-upi-apps" aria-label="Supported UPI apps">
-          <span class="upi-chip gpay">GPay</span>
-          <span class="upi-chip phonepe">PhonePe</span>
-          <span class="upi-chip paytm">Paytm</span>
-          <span class="upi-chip bhim">BHIM</span>
-        </div>
-        <p class="qr-gw-any-app">or any other UPI app</p>
-        <div class="qr-gw-upi-copy-row">
-          <span id="payUpi">santoshkumarkgg321@okhdfcbank</span>
-          <button id="copyUpi" type="button">COPY</button>
-        </div>
-      </div>
+  <span class="eyebrow">UPI PAYMENT</span>
+  <h2>Scan QR &amp; <i>pay.</i></h2>
+  <div class="pay-layout">
+    <div class="qr-wrap">
+      <span>AMOUNT</span>
+      <img src="upi.png" alt="UPI QR code">
+      <b>₹<span id="payAmount">100</span></b>
+    </div>
+    <div class="pay-info">
+      <small>ORDER ID</small>
+      <h3 id="currentOrderId">SM-XXXXXX</h3>
+      <small>UPI ID</small>
+      <p id="payUpi">santoshkumarkgg321@okhdfcbank</p>
+      <button id="copyUpi" type="button">COPY UPI ID</button>
+      <a class="upi-pay-btn" id="upiPay" href="#">PAY ₹<span id="upiPayAmount">100</span> IN UPI APP <b>↗</b></a>
+    </div>
+  </div>
+  <div class="pay-warning" id="qrStatusBox">
+    <strong id="qrStatusTitle">Waiting for payment verification…</strong>
+    <p id="qrStatusSub" class="payment-note-foot">If you have already paid and weren't redirected automatically, tap below to copy your Order ID &amp; send it manually so our bot can verify your payment.</p>
+    <div class="cart-progress" style="margin-top:8px"><span id="qrProgressBar"></span></div>
+    <small>Timer: <b id="qrTimer">05:00</b></small>
+  </div>
+  <button type="button" class="modal-primary" id="sendOrderToTelegram">COPY ORDER &amp; CONTINUE <span>↗</span></button>
+</div></div>
 <div class="modal final-modal" id="finalModal" aria-hidden="true"><div class="modal-card final-card">
   <button class="modal-close" data-close="finalModal" aria-label="Close popup">×</button>
   <div class="success-mark">✓</div>
@@ -256,5 +268,5 @@
   <video class="support-help-video" id="supportHelpVideo" src="help.mp4" controls controlsList="nodownload noremoteplayback" autoplay muted playsinline preload="metadata"></video>
   <a class="modal-primary support-modal-button" href="https://t.me/lustylailabot?start=website" target="_blank" rel="noopener noreferrer">NEED MORE HELP? CHAT WITH US DIRECTLY <span>↗</span></a>
 </div></div>
-<script src="script.js?v=merged-v1"></script>
+<script src="script.js?v=merged-v2"></script>
 </body></html>
