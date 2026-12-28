@@ -224,6 +224,7 @@ function render() {
   const n = selected.size;
   const p = amount(n);
   const left = Math.max(0, 1 - n);
+  const sz = totalSizeLabel();
   $('cartCount').textContent = n;
   $('selectedNum').textContent = n;
   if ($('selectionHint')) $('selectionHint').textContent = n ? `${n} folder${n === 1 ? '' : 's'} selected` : 'No folders selected yet.';
@@ -237,7 +238,6 @@ function render() {
       : 'Selection updated';
   $('progressPercent').textContent = `${Math.min(100, Math.round((n / folders.length) * 100))}%`;
   $('progressBar').style.width = `${Math.min(100, Math.round((n / folders.length) * 100))}%`;
-  const sz = totalSizeLabel();
   if ($('selectedSize')) $('selectedSize').textContent = sz;
   $('estimatedTotal').textContent = p === null ? '—' : `₹${p}`;
   const mBar = $('mobileCartBar');
@@ -908,4 +908,23 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
       window.openModal('finalModal');
     }, true);
   }
+})();
+
+
+(() => {
+  function openPickerNow(e) {
+    if (e) e.preventDefault();
+    const modal = document.getElementById('folderPickerModal');
+    if (!modal) return;
+    try { if (typeof render === 'function') render(); } catch (_) {}
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    try { history.pushState({ modalId: 'folderPickerModal' }, '', window.location.href); } catch (_) {}
+  }
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.closest('#openFolderPickerBtn')) {
+      openPickerNow(e);
+    }
+  }, true);
 })();
