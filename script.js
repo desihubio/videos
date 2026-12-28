@@ -860,21 +860,31 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
       if (upiLink) {
         upiLink.href = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent('Gyan Kumar Gupta')}&am=49&cu=INR&tn=${encodeURIComponent('Exclusive Membership 7 Days')}`;
       }
-      if (autoNote) {
-        autoNote.innerHTML = '<b>After completing the payment click on continue to payment.</b><span>7-day exclusive membership verification via @lustylailabot.</span>';
-      }
-      if (statusTitle) statusTitle.textContent = 'Waiting for payment verification…';
-      if (statusSub) statusSub.textContent = 'Complete ₹49 UPI payment, then tap below to copy your Membership ID and open Telegram.';
+      if (autoNote) autoNote.style.display = 'none';
+      const statusBox = document.getElementById('qrStatusBox');
+      if (statusBox) statusBox.style.display = 'none';
       if (continueBtn) continueBtn.innerHTML = 'CONTINUE TO TELEGRAM';
-      if (foot) foot.textContent = 'After completing the payment click on continue to payment.';
+      if (foot) foot.textContent = 'After completing the payment click on CONTINUE TO TELEGRAM.';
       if (telegramLink) telegramLink.href = 'https://t.me/lustylailabot?start=website';
-      if (handoffMsg) handoffMsg.textContent = 'Your membership reference is copied — paste it in @lustylailabot to activate.';
+      const finalEyebrow = document.querySelector('#finalModal .eyebrow');
+      if (finalEyebrow) finalEyebrow.textContent = `ORDER ID: ${orderId}`;
+      if (handoffMsg) handoffMsg.textContent = 'Your membership reference is copied — just paste your membership reference in @lustylailabot to activate.';
+      const finalSmall = document.querySelector('#finalModal .final-card > small');
+      if (finalSmall) finalSmall.textContent = 'Just paste your membership reference into the Telegram chatbox and send — no need to tap Start again if already started.';
     } else {
       if (autoNote) {
+        autoNote.style.display = '';
         autoNote.innerHTML = "<b>You'll be redirected automatically</b><span>Once payment is complete, you'll get direct Google Drive access.</span>";
       }
+      const statusBox = document.getElementById('qrStatusBox');
+      if (statusBox) statusBox.style.display = '';
       if (continueBtn) continueBtn.innerHTML = 'COPY ORDER ID & CONTINUE';
       if (foot) foot.textContent = 'After payment, copy your Order ID & continue to Telegram for direct Google Drive delivery.';
+      const finalEyebrow = document.querySelector('#finalModal .eyebrow');
+      if (finalEyebrow) finalEyebrow.textContent = 'ORDER DETAILS COPIED';
+      if (handoffMsg) handoffMsg.textContent = "If you weren't redirected to the Google Drive page automatically, you can get your payment verified directly through our Telegram bot. Your order details are already copied to your clipboard — just paste them into the Telegram chat and send.";
+      const finalSmall = document.querySelector('#finalModal .final-card > small');
+      if (finalSmall) finalSmall.textContent = 'Just paste your copied order details into the Telegram chatbox and send — no need to tap Start again if already started.';
     }
   }
 
