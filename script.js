@@ -928,3 +928,38 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
     }
   }, true);
 })();
+
+
+(() => {
+  const callout = document.getElementById('demoExclusiveCallout');
+  const jumpBtn = document.getElementById('goToExclusiveFoldersBtn');
+  const catModal = document.getElementById('demoCategoryModal');
+
+  function syncSpecialCallout() {
+    if (!callout) return;
+    const isSpecial = String(document.getElementById('demoCategoryTitle')?.textContent || '').toUpperCase().includes('SPECIAL');
+    callout.hidden = !isSpecial;
+  }
+
+  document.querySelectorAll('[data-demo-category]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.demoCategory);
+      if (callout) callout.hidden = idx !== 5;
+      setTimeout(syncSpecialCallout, 20);
+    });
+  });
+
+  document.getElementById('demoNextCategory')?.addEventListener('click', () => {
+    setTimeout(syncSpecialCallout, 20);
+  });
+
+  if (jumpBtn) {
+    jumpBtn.addEventListener('click', () => {
+      if (catModal) {
+        catModal.classList.remove('open');
+        catModal.setAttribute('aria-hidden', 'true');
+      }
+      document.body.style.overflow = '';
+    });
+  }
+})();
