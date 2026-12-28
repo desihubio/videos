@@ -1060,3 +1060,45 @@ input,textarea,select,[contenteditable="true"],.video-modal video,.lightbox vide
 /* v3: Guarantee [hidden] hides ageGate and buttons stay clickable */
 .age-gate[hidden]{display:none !important;visibility:hidden !important;pointer-events:none !important;}
 #confirmAdult,#leaveSite{cursor:pointer !important;pointer-events:auto !important;position:relative !important;z-index:2147483647 !important;}
+
+
+/* v4: Prevent scroll-reveal from hiding demo categories or folder list */
+#demo-videos,
+#demo-videos .demo-category-grid,
+#demo-videos .demo-category-button,
+#catalog,
+#catalog .folder-grid,
+#catalog .folder {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+#demo-videos .demo-category-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+@media (max-width: 900px) {
+  #demo-videos .demo-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 600px) {
+  #demo-videos .demo-category-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+#catalog .folder-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+@media (max-width: 900px) {
+  #catalog .folder-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 580px) {
+  #catalog .folder-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}

@@ -883,3 +883,20 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
     if (leave) leave.onclick = forceLeaveAgeGate;
   });
 })();
+
+
+// Ensure demo videos & folder cards are always visible (v4 fix)
+(() => {
+  function revealAllNow() {
+    document.querySelectorAll('.scroll-reveal, .reveal').forEach(el => {
+      el.classList.add('is-visible', 'in-view');
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(revealAllNow, 120);
+  });
+  window.addEventListener('load', revealAllNow);
+  setTimeout(revealAllNow, 600);
+})();
