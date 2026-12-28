@@ -3,32 +3,51 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090408">
-<meta name="description" content="Join the exclusive 18+ membership for seven days of private collection access and regular updates.">
-<title>Exclusive Membership | Private Collection</title>
+<title>Study Material | Exclusive Folder Checkout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=merged-v5">
+<link rel="stylesheet" href="style.css?v=omen-excl-27-merged">
 </head>
 <body>
+<!-- Mandatory age gate: visitors must confirm before viewing the collection -->
 <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
-  <div class="age-gate-card"><div class="age-gate-mark">18<span>+</span></div><span class="eyebrow">AGE-RESTRICTED WEBSITE</span><h1 id="ageGateTitle">Adults <i>only.</i></h1><p><strong>This website is strictly for adults aged 18 and above.</strong> By continuing, you confirm that you are at least 18 years old and legally permitted to view the material in your location.</p><p class="age-gate-warning">If you are under 18, please leave this website now.</p><button type="button" class="modal-primary" id="confirmAdult" onclick="var g=document.getElementById('ageGate');if(g){g.hidden=true;g.style.display='none';}document.body.classList.remove('age-locked');document.body.style.overflow='';try{sessionStorage.setItem('studyMaterialAdultConfirmed','yes');}catch(e){}">I AM 18 OR OLDER — ENTER</button><button type="button" class="age-leave" id="leaveSite">I AM UNDER 18</button></div>
+  <div class="age-gate-card">
+    <div class="age-gate-mark">18<span>+</span></div>
+    <span class="eyebrow">AGE-RESTRICTED WEBSITE</span>
+    <h1 id="ageGateTitle">Adults <i>only.</i></h1>
+    <p><strong>This website is strictly for adults aged 18 and above.</strong> By continuing, you confirm that you are at least 18 years old and legally permitted to view the material in your location.</p>
+    <p class="age-gate-warning">If you are under 18, please leave this page now.</p>
+    <button type="button" class="modal-primary" id="confirmAdult">I AM 18 OR OLDER — ENTER</button>
+    <button type="button" class="age-leave" id="leaveSite">I AM UNDER 18</button>
+  </div>
 </div>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
 <header class="header">
-  <a class="logo" href="#home"><span class="logo-symbol">E<span>X</span></span><span>EXCLUSIVE<em>MEMBERSHIP</em></span></a>
-  <nav id="nav"><a class="current" href="#home">Home</a><a class="nav-exclusive-membership" href="#membership">EXCLUSIVE MEMBERSHIP</a><a href="#demo-videos">Demo Videos</a><a href="#catalog">Folders (105)</a><a href="#how-it-works">How it works</a><a href="#footer">HELP</a><span class="age">18+ ONLY</span></nav>
+  <a class="logo" href="#home"><span class="logo-symbol">S<span>M</span></span><span>STUDY<em>MATERIAL</em></span></a>
+  <nav id="nav">
+    <a class="current" href="#home">Home</a>
+    <a class="nav-exclusive-membership" href="#membership">EXCLUSIVE MEMBERSHIP</a>
+    <a href="#demo-videos">Demo Videos</a>
+    <a href="#catalog">Folders (105)</a>
+    <a href="#footer" id="supportNavLink">HELP</a>
+    <span class="age">18+ ONLY</span>
+  </nav>
 </header>
+
 <main>
-<section class="hero membership-hero" id="home">
+<section class="hero" id="home">
   <div class="hero-copy">
-    <div class="kicker"><span></span> PRIVATE · MEMBERS-ONLY ACCESS <span></span></div>
-    <h1>UNLOCK THE<br>EXCLUSIVE<br><i>COLLECTION.</i></h1>
-    <p class="hero-sub">Discover a private collection of unseen videos, members-only content and fresh additions — all in one exclusive channel.</p>
-    <div class="hero-pills"><span>✦ 7-Day Membership</span><span>✦ Daily Updates</span><span>✦ Private Access</span></div>
-    <div class="hero-cta-row"><a class="primary-link" href="#membership">EXPLORE MEMBERSHIP <b>↗</b></a><a class="secondary-link" href="#catalog">SELECT FOLDERS (105) <b>↓</b></a></div>
+    <div class="kicker"><span></span> EXCLUSIVE COLLECTION <span></span></div>
+    <h1>THE<br>EXCLUSIVE<br><i>COLLECTION.</i></h1>
+    <p class="hero-sub hero-sub-rich"><strong>130+ GB</strong> exclusive folder collection. Pick your favourite folders, review your bundle, and checkout with <span class="hero-sub-accent">direct Google Drive delivery</span>.</p>
+    <div class="hero-pills"><span>✦ 130+ GB Collection</span><span>✦ Direct Drive Delivery</span><span>✦ Fast Order Summary</span></div>
+    <a class="primary-link" href="#catalog">SELECT YOUR FOLDERS <b>↗</b></a>
   </div>
-  <div class="hero-art hero-photo" aria-label="Exclusive membership artwork"><img src="hero.png" alt="Exclusive membership promotional artwork"><span class="photo-glow"></span><span class="photo-caption">EXCLUSIVE <b>ACCESS</b></span></div>
-  <div class="hero-bottom"><span>01 / PRIVATE MEMBERSHIP</span><span>18+ MEMBERS ONLY ↓</span></div>
+  <div class="hero-art hero-photo" aria-label="Study Material promotional artwork">
+    <img src="hero.png" alt="Study Material red neon collection artwork">
+    <span class="photo-glow"></span><span class="photo-caption">EXCLUSIVE <b>FOLDERS</b></span>
+  </div>
+  <div class="hero-bottom"><span>01 / CURATED FOLDERS</span><span>SCROLL TO SELECT ↓</span></div>
 </section>
 
 <section class="demo-section section-wrap demo-spotlight-section" id="demo-videos">
@@ -98,33 +117,30 @@
     <span class="membership-validity">7 DAYS · UNLIMITED ACCESS · REGULAR UPDATES</span>
     <div class="membership-price-large"><span>JUST</span><strong>₹49</strong><small>/ 7 DAYS</small></div>
   </div>
-  <div class="membership-action-panel"><span class="membership-kicker">YOUR MEMBERSHIP STARTS HERE</span><ul class="membership-checks"><li>Access to the exclusive members channel</li><li>Unseen video collection</li><li>Fresh content additions</li><li>Renew anytime to continue access</li></ul><a class="membership-join-button" href="https://t.me/lustylailabot?start=website" target="_blank" rel="noopener noreferrer">JOIN EXCLUSIVE MEMBERSHIP <b>↗</b></a><small class="membership-secure-note">18+ ONLY · Payment and membership instructions are provided by our Telegram bot.</small></div>
-</section>
-
-<section class="benefits-section section-wrap">
-  <div class="section-heading"><div><span class="eyebrow">WHY JOIN US</span><h2>More than just <i>access.</i></h2><p class="section-intro">A simple membership experience, built around exclusive content and convenient access.</p></div><span class="heading-note">MEMBERS ONLY</span></div>
-  <div class="membership-benefit-grid">
-    <article class="membership-benefit"><span class="benefit-icon">✦</span><h3>EXCLUSIVE COLLECTION</h3><p>Explore a private collection reserved for members.</p></article>
-    <article class="membership-benefit"><span class="benefit-icon">◷</span><h3>7-DAY ACCESS</h3><p>Enjoy unlimited access throughout your active seven-day membership.</p></article>
-    <article class="membership-benefit"><span class="benefit-icon">＋</span><h3>FRESH ADDITIONS</h3><p>Discover new additions as the collection is updated.</p></article>
-    <article class="membership-benefit"><span class="benefit-icon">⌁</span><h3>EASY RENEWAL</h3><p>Renew your membership whenever you want to continue.</p></article>
+  <div class="membership-action-panel">
+    <span class="membership-kicker">YOUR MEMBERSHIP STARTS HERE</span>
+    <ul class="membership-checks">
+      <li>Access to the exclusive members channel</li>
+      <li>Unseen video collection</li>
+      <li>Fresh content additions</li>
+      <li>Renew anytime to continue access</li>
+    </ul>
+    <a class="membership-join-button" href="https://t.me/lustylailabot?start=website" target="_blank" rel="noopener noreferrer">JOIN EXCLUSIVE MEMBERSHIP <b>↗</b></a>
+    <small class="membership-secure-note">18+ ONLY · Payment and membership instructions are provided by our Telegram bot.</small>
   </div>
 </section>
 
-<section class="mega-collection-cta section-wrap" id="mega-collection">
-  <div class="mega-collection-glow" aria-hidden="true"></div>
-  <div class="mega-collection-copy">
-    <span class="mega-collection-kicker">✦ THE NEXT LEVEL OF EXCLUSIVITY · 18+ ONLY</span>
-    <h2>YOUR ACCESS TO THE <i>EXCLUSIVE SIDE.</i></h2>
-    <p class="mega-collection-lead">Our most exclusive folders are reserved <strong>strictly for EXCLUSIVE MEMBERS.</strong></p>
-    <p class="mega-collection-description">Unlock <strong>130+ GB</strong> of private, members-only folders. Choose the folders you want and get <strong class="mega-drive-highlight" style="color:#ff315f!important;-webkit-text-fill-color:#ff315f!important;text-shadow:0 0 14px #ff174866,0 0 26px #ff174433;border-bottom:1px solid #ff315f99;">DIRECT GOOGLE DRIVE LINKS</strong> delivered right by our bot.</p>
-    <div class="mega-collection-tags"><span>130+ GB COLLECTION</span><span>PRIVATE ACCESS</span><span>DIRECT GDRIVE LINKS</span><span>MEMBERS ONLY</span></div>
-  </div>
-  <div class="mega-collection-action">
-    <div class="mega-collection-mark"><span>130+</span><small>GB</small></div>
-    <span class="mega-collection-action-label">READY FOR THE FULL COLLECTION?</span>
-    <a href="https://t.me/lustylailabot?start=website" target="_blank" rel="noopener noreferrer" class="mega-collection-button">JOIN EXCLUSIVE MEMBERSHIP <b>↗</b></a>
-    <small>Open our official Telegram bot for membership details.</small>
+<section class="membership-feature section-wrap" id="vipGroup">
+  <div class="membership-feature-copy">
+    <span class="membership-kicker">✦ 130+ GB COLLECTION · 105 FOLDERS</span>
+    <h2>130+ GB EXCLUSIVE FOLDER COLLECTION <span class="membership-price">STARTING AT ₹100</span></h2>
+    <p>Browse 105 curated folders totaling 130+ GB of content. Select the folders you want for direct Google Drive delivery after payment verification.</p>
+    <div class="membership-stats">
+      <div class="m-stat"><b>130+ GB</b><span>TOTAL SIZE</span></div>
+      <div class="m-stat"><b>105</b><span>FOLDERS</span></div>
+      <div class="m-stat"><b>₹100</b><span>STARTS AT</span></div>
+      <div class="m-stat"><b>G-DRIVE</b><span>DIRECT LINK</span></div>
+    </div>
   </div>
 </section>
 
@@ -173,40 +189,125 @@
   </div>
 </section>
 
-<section class="how-section section-wrap" id="how-it-works">
-  <div class="section-heading"><div><span class="eyebrow">SIMPLE & STRAIGHTFORWARD</span><h2>How to get <i>access.</i></h2></div><span class="heading-note">3 EASY STEPS</span></div>
-  <div class="how-steps">
-    <article><span class="step-number">01</span><h3>JOIN THE BOT</h3><p>Open our official Telegram bot to view the membership instructions.</p></article>
-    <article><span class="step-number">02</span><h3>COMPLETE PAYMENT</h3><p>Follow the bot's instructions to purchase your 7-day membership.</p></article>
-    <article><span class="step-number">03</span><h3>UNLOCK ACCESS</h3><p>After payment verification, follow the bot's steps to enter the exclusive channel.</p></article>
+<section class="preview-section section-wrap" id="previews">
+  <div class="section-heading"><div><span class="eyebrow">TAKE A CLOSER LOOK</span><h2>Inside the exclusive <i>collection</i></h2></div><span class="heading-note">4 SCREENSHOTS + 1 VIDEO</span></div>
+  <div class="preview-grid">
+    <a class="preview gallery-open" href="screenshot1.png" data-gallery="previews" data-index="0"><img src="screenshot1.png" alt="Collection preview 1"><span>PREVIEW 01</span></a>
+    <a class="preview gallery-open" href="screenshot2.png" data-gallery="previews" data-index="1"><img src="screenshot2.png" alt="Collection preview 2"><span>PREVIEW 02</span></a>
+    <a class="preview gallery-open" href="screenshot3.png" data-gallery="previews" data-index="2"><img src="screenshot3.png" alt="Collection preview 3"><span>PREVIEW 03</span></a>
+    <a class="preview gallery-open" href="screenshot4.png" data-gallery="previews" data-index="3"><img src="screenshot4.png" alt="Collection preview 4"><span>PREVIEW 04</span></a>
+    <a class="preview gallery-open" href="screenshot.mp4" data-gallery="previews" data-index="4"><video class="gallery-video-thumb" src="screenshot.mp4" muted playsinline autoplay loop preload="metadata"></video><span class="video-preview-badge">▶ VIDEO PREVIEW</span><span>WATCH VIDEO</span></a>
   </div>
 </section>
 
-<section class="sales-section section-wrap" id="member-updates">
-  <div class="section-heading"><div><span class="eyebrow">COMMUNITY UPDATES</span><h2>Recent <i>memberships.</i></h2><p class="section-intro">A look at recent membership confirmations and community activity.</p></div><span class="heading-note">MEMBER CONFIRMATIONS</span></div>
+<section class="section-wrap help-information-section" id="helpInformation">
+<div class="bot-support-cta">
+  <div class="bot-cta-copy">
+    <span class="eyebrow">LIVE SUPPORT</span>
+    <h3>Need any <i>help or information?</i></h3>
+    <p>Need help with folder selection, payment verification, or Drive access? Message us through the bot to connect directly with the admin.</p>
+  </div>
+  <a class="bot-cta-button" href="https://t.me/lustylailabot" target="_blank" rel="noopener noreferrer">CHAT DIRECTLY WITH US <b>↗</b></a>
+</div>
+</section>
+
+<section class="sales-section section-wrap" id="recent">
+  <div class="section-heading"><div><span class="eyebrow">THE LATEST UPDATES</span><h2>Recent <i>sales.</i></h2></div><span class="heading-note">MEMBER ORDER PROOFS</span></div>
   <div class="sales-grid">
-    <a class="gallery-open" href="sale.png" data-gallery="sales" data-index="0"><img src="sale.png" alt="Membership confirmation 1"><span>MEMBER / 01</span></a>
-    <a class="gallery-open" href="sale2.png" data-gallery="sales" data-index="1"><img src="sale2.png" alt="Membership confirmation 2"><span>MEMBER / 02</span></a>
-    <a class="gallery-open" href="sale3.png" data-gallery="sales" data-index="2"><img src="sale3.png" alt="Membership confirmation 3"><span>MEMBER / 03</span></a>
-    <a class="gallery-open" href="sale4.png" data-gallery="sales" data-index="3"><img src="sale4.png" alt="Membership confirmation 4"><span>MEMBER / 04</span></a>
-    <a class="gallery-open sales-video-card" href="sale.mp4" data-gallery="sales" data-index="4"><video class="gallery-video-thumb" src="sale.mp4" muted playsinline preload="none"></video><span class="video-preview-badge">▶ VIDEO</span><span>MEMBERSHIP VIDEO</span></a>
+    <a class="gallery-open" href="sale.png" data-gallery="sales" data-index="0"><img src="sale.png" alt="Recent sale 1"><span>SALE / 01</span></a>
+    <a class="gallery-open" href="sale2.png" data-gallery="sales" data-index="1"><img src="sale2.png" alt="Recent sale 2"><span>SALE / 02</span></a>
+    <a class="gallery-open" href="sale3.png" data-gallery="sales" data-index="2"><img src="sale3.png" alt="Recent sale 3"><span>SALE / 03</span></a>
+    <a class="gallery-open" href="sale4.png" data-gallery="sales" data-index="3"><img src="sale4.png" alt="Recent sale 4"><span>SALE / 04</span></a>
+    <a class="gallery-open sales-video-card" href="sale.mp4" data-gallery="sales" data-index="4"><video class="gallery-video-thumb" src="sale.mp4" muted playsinline autoplay loop preload="metadata"></video><span class="video-preview-badge">▶ VIDEO</span><span>SALE VIDEO</span></a>
   </div>
 </section>
-
-<section class="faq-section section-wrap" id="faq">
-  <div class="section-heading"><div><span class="eyebrow">GOOD TO KNOW</span><h2>Frequently asked <i>questions.</i></h2></div><span class="heading-note">HELP & DETAILS</span></div>
-  <div class="faq-list">
-    <details><summary>How much does membership cost?</summary><div class="faq-answer"><p>Our current membership offer is ₹49 for 7 days of access.</p></div></details>
-    <details><summary>How long will my membership remain active?</summary><div class="faq-answer"><p>Your membership remains active for 7 days from activation. You can renew when it expires.</p></div></details>
-    <details><summary>What do I get with membership?</summary><div class="faq-answer"><p>Membership provides access to our exclusive members-only channel and its available video collection during your active period.</p></div></details>
-    <details><summary>How will I receive access?</summary><div class="faq-answer"><p>Start through our official Telegram bot and follow its payment and verification instructions. Once your payment is verified, follow the bot's instructions to access the channel.</p></div></details>
-    <details><summary>Can I renew my membership?</summary><div class="faq-answer"><p>Yes. You can purchase another membership after your current access expires.</p></div></details>
-    <details class="faq-help-item"><summary>Need more help?</summary><div class="faq-answer"><p>Have another question or need assistance with your membership? Directly chat with our admin on Telegram.</p><a class="faq-admin-button" href="https://t.me/lustylailabot?start=website" target="_blank" rel="noopener noreferrer">DIRECTLY CHAT WITH ADMIN <strong>@LUSTYLAILABOT</strong><span>↗</span></a></div></details>
-  </div>
-</section>
-
-<section class="section-wrap membership-bottom-cta"><span class="membership-kicker">✦ YOUR PRIVATE ACCESS AWAITS</span><h2>Ready to join the <i>exclusive side?</i></h2><p>Get 7 days of membership for just ₹49.</p><a class="membership-join-button" href="https://t.me/lustylailabot?start=website" target="_blank" rel="noopener noreferrer">JOIN EXCLUSIVE MEMBERSHIP <b>↗</b></a><small>18+ ONLY · Terms and access details are provided by the bot.</small></section>
 </main>
+
+<footer id="footer"><a class="logo small-logo" href="#home"><span class="logo-symbol">S<span>M</span></span><span>STUDY<em>MATERIAL</em></span></a><p>PRIVATE COLLECTION <b>·</b> EXCLUSIVE FOLDERS <b>·</b> KEEP IT PERSONAL</p><span>© STUDY MATERIAL</span></footer>
+
+<!-- Support popup -->
+<div class="modal" id="supportModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle"><div class="modal-card support-modal-card">
+  <button class="modal-close" data-close="supportModal" aria-label="Close support popup">×</button>
+  <span class="eyebrow">QUICK STEP-BY-STEP GUIDE</span>
+  <h2 id="supportModalTitle">Follow the instructions to get your <i>selected folders.</i></h2>
+  <video class="support-help-video" id="supportHelpVideo" src="help.mp4" controls controlsList="nodownload noremoteplayback" autoplay muted playsinline preload="metadata"></video>
+  <a class="modal-primary support-modal-button" href="https://t.me/lustylailabot" target="_blank" rel="noopener noreferrer">NEED MORE HELP? CHAT WITH US DIRECTLY <span>↗</span></a>
+</div></div>
+
+<!-- Step 1: order review popup -->
+<div class="modal" id="reviewModal" aria-hidden="true"><div class="modal-card">
+  <button class="modal-close" data-close="reviewModal">×</button><span class="eyebrow">STEP 01 / ORDER REVIEW</span><h2>Your selected <i>folders.</i></h2>
+  <div class="modal-folder-list" id="modalFolderList"></div>
+  <div class="modal-total"><span id="reviewCount">0 folders</span><b id="reviewTotal">₹0</b></div>
+  <p class="modal-muted">Confirm your folder list before moving to UPI checkout.</p>
+  <button class="modal-primary" id="toDetails">CONTINUE <span>→</span></button>
+</div></div>
+
+<!-- Step 2: payment popup -->
+<div class="modal" id="paymentModal" aria-hidden="true"><div class="modal-card qr-gateway-card">
+  <button class="modal-close" data-close="paymentModal" aria-label="Close payment popup">×</button>
+  <h2 class="qr-gw-title">Scan QR and Pay</h2>
+  <div class="qr-gw-grid">
+    <div class="qr-gw-left">
+      <div class="qr-gw-box">
+        <span class="qr-gw-amount-label">AMOUNT</span>
+        <b class="qr-gw-amount">₹<span id="payAmount">100</span></b>
+        <div class="qr-gw-img-wrap">
+          <img src="upi.png" alt="UPI QR code">
+        </div>
+        <div class="qr-gw-order-id">Order ID: <b id="currentOrderId">SM-XXXXXX</b></div>
+        <div class="qr-gw-upi-apps" aria-label="Supported UPI apps">
+          <span class="upi-chip gpay">GPay</span>
+          <span class="upi-chip phonepe">PhonePe</span>
+          <span class="upi-chip paytm">Paytm</span>
+          <span class="upi-chip bhim">BHIM</span>
+        </div>
+        <p class="qr-gw-any-app">or any other UPI app</p>
+        <div class="qr-gw-upi-copy-row">
+          <span id="payUpi">santoshkumarkgg321@okhdfcbank</span>
+          <button id="copyUpi" type="button">COPY</button>
+        </div>
+      </div>
+    </div>
+    <div class="qr-gw-right">
+      <div class="qr-gw-timer-wrap">
+        <p class="qr-gw-timer-text">QR valid for <b id="qrTimer">05:00</b> minutes</p>
+        <div class="qr-gw-progress"><span id="qrProgressBar"></span></div>
+      </div>
+      <div class="qr-gw-auto-note">
+        <b>You'll be redirected automatically</b>
+        <span>Once payment is complete, you'll get direct Google Drive access.</span>
+      </div>
+      <div class="qr-gw-status-box" id="qrStatusBox" role="status" aria-live="polite">
+        <strong id="qrStatusTitle">Waiting for payment verification…</strong>
+        <span id="qrStatusSub">If you have already paid and weren't redirected automatically, tap below to copy your Order ID &amp; send it manually so our bot can verify your payment.</span>
+      </div>
+      <p class="qr-gw-warning">Do not hit back or close this screen until the transaction is complete</p>
+      <a class="upi-pay-btn qr-gw-pay-app" id="upiPay" href="#" role="button">PAY ₹<span id="upiPayAmount">100</span> WITH UPI APP</a>
+      <button class="modal-primary qr-gw-continue" id="sendOrderToTelegram" type="button">COPY ORDER ID &amp; CONTINUE <span>→</span></button>
+      <p class="qr-gw-foot">After payment, copy your Order ID &amp; continue to Telegram for direct Google Drive delivery.</p>
+    </div>
+  </div>
+</div></div>
+
+<!-- Handoff popup -->
+<div class="modal final-modal" id="finalModal" aria-hidden="true"><div class="modal-card final-card">
+  <button class="modal-close" data-close="finalModal" aria-label="Close popup">×</button>
+  <div class="success-mark">✓</div>
+  <span class="eyebrow">ORDER DETAILS COPIED</span>
+  <h2>One last <i>step.</i></h2>
+  <p id="telegramHandoffMessage">If you weren't redirected to the Google Drive page automatically, you can get your payment verified directly through our Telegram bot. Your order details are already copied to your clipboard — just paste them into the Telegram chat and send.</p>
+  <a class="modal-primary final-link" id="openTelegramBot" href="https://t.me/lustylailabot" target="_blank" rel="noopener noreferrer">OPEN TELEGRAM CHAT <span>↗</span></a>
+  <small>Just paste your copied order details into the Telegram chatbox and send — no need to tap Start again if already started.</small>
+</div></div>
+
+<div class="mobile-cart-bar" id="mobileCartBar" hidden aria-live="polite">
+  <div class="mobile-cart-info">
+    <strong id="mobileCartCount">0 folders</strong>
+    <span id="mobileCartMeta">0 GB · —</span>
+  </div>
+  <button type="button" class="mobile-cart-btn" id="mobileReviewBtn">REVIEW <b>↗</b></button>
+</div>
 <div class="demo-category-modal" id="demoCategoryModal" aria-hidden="true"><div class="demo-category-modal-content"><button class="demo-category-close" id="demoCategoryClose" type="button" aria-label="Close categories">×</button><span class="eyebrow">SELECT A PREVIEW</span><h2 id="demoCategoryTitle">DEMO <i>VIDEOS</i></h2><p class="demo-category-subtitle">Choose any preview to watch.</p><div class="demo-video-grid" id="demoVideoGrid"></div>
 <div class="demo-modal-actions">
   <button class="demo-next-btn" id="demoNextCategory" type="button">NEXT CATEGORY →</button>
@@ -214,59 +315,49 @@
 </div>
 </div></div>
 <div class="video-modal" id="videoModal" aria-hidden="true"><button class="video-modal-close" id="videoModalClose" type="button" aria-label="Close video">×</button><div class="video-modal-inner"><video id="previewVideo" controls playsinline preload="metadata"></video><p id="videoModalCaption"></p></div></div>
-<footer id="footer"><a class="logo small-logo" href="#home"><span class="logo-symbol">E<span>X</span></span><span>EXCLUSIVE<em>MEMBERSHIP</em></span></a><p>PRIVATE COLLECTION <b>·</b> 7-DAY MEMBERSHIP <b>·</b> 18+ ONLY</p><span>© EXCLUSIVE MEMBERSHIP</span></footer>
-<div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button><button class="lightbox-arrow prev" id="lightboxPrev" aria-label="Previous item">‹</button><img id="lightboxImage" src="" alt="Expanded membership preview"><video id="lightboxVideo" controls playsinline preload="metadata" hidden></video><button class="lightbox-arrow next" id="lightboxNext" aria-label="Next item">›</button><div class="lightbox-caption" id="lightboxCaption"></div></div>
-<div class="modal" id="reviewModal" aria-hidden="true"><div class="modal-card">
-  <button class="modal-close" data-close="reviewModal" aria-label="Close popup">×</button>
-  <span class="eyebrow">ORDER SUMMARY</span>
-  <h2>Review your <i>folders.</i></h2>
-  <div class="modal-folder-list" id="modalFolderList"></div>
-  <div class="modal-total"><span>SELECTED</span><b id="reviewCount">0 folders</b></div>
-  <div class="modal-total"><span>ESTIMATED TOTAL</span><b id="reviewTotal">₹0</b></div>
-  <button type="button" class="modal-primary" id="toDetails">CONTINUE TO PAYMENT <span>↗</span></button>
-</div></div>
-<div class="modal" id="paymentModal" aria-hidden="true"><div class="modal-card payment-modal-card">
-  <button class="modal-close" data-close="paymentModal" aria-label="Close payment popup">×</button>
-  <span class="eyebrow">UPI PAYMENT</span>
-  <h2>Scan QR &amp; <i>pay.</i></h2>
-  <div class="pay-layout">
-    <div class="qr-wrap">
-      <span>AMOUNT</span>
-      <img src="upi.png" alt="UPI QR code">
-      <b>₹<span id="payAmount">100</span></b>
-    </div>
-    <div class="pay-info">
-      <small>ORDER ID</small>
-      <h3 id="currentOrderId">SM-XXXXXX</h3>
-      <small>UPI ID</small>
-      <p id="payUpi">santoshkumarkgg321@okhdfcbank</p>
-      <button id="copyUpi" type="button">COPY UPI ID</button>
-      <a class="upi-pay-btn" id="upiPay" href="#">PAY ₹<span id="upiPayAmount">100</span> IN UPI APP <b>↗</b></a>
-    </div>
-  </div>
-  <div class="pay-warning" id="qrStatusBox">
-    <strong id="qrStatusTitle">Waiting for payment verification…</strong>
-    <p id="qrStatusSub" class="payment-note-foot">If you have already paid and weren't redirected automatically, tap below to copy your Order ID &amp; send it manually so our bot can verify your payment.</p>
-    <div class="cart-progress" style="margin-top:8px"><span id="qrProgressBar"></span></div>
-    <small>Timer: <b id="qrTimer">05:00</b></small>
-  </div>
-  <button type="button" class="modal-primary" id="sendOrderToTelegram">COPY ORDER &amp; CONTINUE <span>↗</span></button>
-</div></div>
-<div class="modal final-modal" id="finalModal" aria-hidden="true"><div class="modal-card final-card">
-  <button class="modal-close" data-close="finalModal" aria-label="Close popup">×</button>
-  <div class="success-mark">✓</div>
-  <span class="eyebrow">ORDER DETAILS COPIED</span>
-  <h2>One last <i>step.</i></h2>
-  <p id="telegramHandoffMessage">If you weren't redirected to the Google Drive page automatically, you can get your payment verified directly through our Telegram bot. Your order details are already copied to your clipboard — just paste them into the Telegram chat and send.</p>
-  <a class="modal-primary final-link" id="openTelegramBot" href="https://t.me/lustylailabot?start=website" target="_blank" rel="noopener noreferrer">OPEN TELEGRAM CHAT <span>↗</span></a>
-  <small>Just paste your copied order details into the Telegram chatbox and send — no need to tap Start again if already started.</small>
-</div></div>
-<div class="modal" id="supportModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle"><div class="modal-card support-modal-card">
-  <button class="modal-close" data-close="supportModal" aria-label="Close support popup">×</button>
-  <span class="eyebrow">QUICK STEP-BY-STEP GUIDE</span>
-  <h2 id="supportModalTitle">Follow the instructions to get your <i>selected folders.</i></h2>
-  <video class="support-help-video" id="supportHelpVideo" src="help.mp4" controls controlsList="nodownload noremoteplayback" autoplay muted playsinline preload="metadata"></video>
-  <a class="modal-primary support-modal-button" href="https://t.me/lustylailabot?start=website" target="_blank" rel="noopener noreferrer">NEED MORE HELP? CHAT WITH US DIRECTLY <span>↗</span></a>
-</div></div>
-<script src="script.js?v=merged-v5"></script>
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <button class="lightbox-arrow prev" id="lightboxPrev" aria-label="Previous image">‹</button>
+  <img id="lightboxImage" src="" alt="Expanded preview">
+  <video id="lightboxVideo" controls playsinline preload="metadata" hidden></video>
+  <button class="lightbox-arrow next" id="lightboxNext" aria-label="Next image">›</button>
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+<script>
+(function(){
+  try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}
+  function resetTop(){
+    try{
+      var prev = document.documentElement.style.scrollBehavior;
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo({top: 0, left: 0, behavior: 'auto'});
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      document.documentElement.style.scrollBehavior = prev;
+    }catch(e){}
+  }
+  resetTop();
+  window.addEventListener('beforeunload', resetTop);
+  window.addEventListener('pageshow', function(){ resetTop(); setTimeout(resetTop, 40); });
+  window.addEventListener('DOMContentLoaded', resetTop);
+  window.addEventListener('load', function(){ resetTop(); setTimeout(resetTop, 80); setTimeout(resetTop, 250); });
+  var gate=document.getElementById('ageGate');
+  var btn=document.getElementById('confirmAdult');
+  var leave=document.getElementById('leaveSite');
+  function hideGate(){
+    try{sessionStorage.setItem('studyMaterialAdultConfirmed','yes');}catch(e){}
+    if(gate){gate.hidden=true;gate.style.display='none';gate.setAttribute('aria-hidden','true');}
+    document.body.classList.remove('age-locked');
+    document.body.style.overflow='';
+    resetTop();
+  }
+  try{if(sessionStorage.getItem('studyMaterialAdultConfirmed')==='yes')hideGate();}catch(e){}
+  if(btn)btn.addEventListener('click',function(e){e.preventDefault();hideGate();});
+  if(leave)leave.addEventListener('click',function(e){
+    e.preventDefault();
+    if(gate)gate.innerHTML='<div class="age-gate-card"><div class="age-gate-mark">18<span>+</span></div><h1>Access <i>restricted.</i></h1><p>This portal is strictly for adults aged 18 and above. You cannot continue.</p></div>';
+  });
+})();
+</script>
+<script src="script.js?v=omen-excl-27-merged"></script>
 </body></html>
