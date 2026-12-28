@@ -7,11 +7,11 @@
 <title>Exclusive Membership | Private Collection</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=merged-v2">
+<link rel="stylesheet" href="style.css?v=merged-v3">
 </head>
 <body>
 <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
-  <div class="age-gate-card"><div class="age-gate-mark">18<span>+</span></div><span class="eyebrow">AGE-RESTRICTED WEBSITE</span><h1 id="ageGateTitle">Adults <i>only.</i></h1><p><strong>This website is strictly for adults aged 18 and above.</strong> By continuing, you confirm that you are at least 18 years old and legally permitted to view the material in your location.</p><p class="age-gate-warning">If you are under 18, please leave this website now.</p><button type="button" class="modal-primary" id="confirmAdult">I AM 18 OR OLDER — ENTER</button><button type="button" class="age-leave" id="leaveSite">I AM UNDER 18</button></div>
+  <div class="age-gate-card"><div class="age-gate-mark">18<span>+</span></div><span class="eyebrow">AGE-RESTRICTED WEBSITE</span><h1 id="ageGateTitle">Adults <i>only.</i></h1><p><strong>This website is strictly for adults aged 18 and above.</strong> By continuing, you confirm that you are at least 18 years old and legally permitted to view the material in your location.</p><p class="age-gate-warning">If you are under 18, please leave this website now.</p><button type="button" class="modal-primary" id="confirmAdult" onclick="var g=document.getElementById('ageGate');if(g){g.hidden=true;g.style.display='none';}document.body.classList.remove('age-locked');document.body.style.overflow='';try{sessionStorage.setItem('studyMaterialAdultConfirmed','yes');}catch(e){}">I AM 18 OR OLDER — ENTER</button><button type="button" class="age-leave" id="leaveSite">I AM UNDER 18</button></div>
 </div>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
 <header class="header">
@@ -268,5 +268,5 @@
   <video class="support-help-video" id="supportHelpVideo" src="help.mp4" controls controlsList="nodownload noremoteplayback" autoplay muted playsinline preload="metadata"></video>
   <a class="modal-primary support-modal-button" href="https://t.me/lustylailabot?start=website" target="_blank" rel="noopener noreferrer">NEED MORE HELP? CHAT WITH US DIRECTLY <span>↗</span></a>
 </div></div>
-<script src="script.js?v=merged-v2"></script>
+<script src="script.js?v=merged-v3"></script>
 </body></html>

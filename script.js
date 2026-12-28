@@ -831,3 +831,55 @@ lightbox.addEventListener('touchend', e => {
 
 window.addEventListener('scroll', syncMobileCartBar, { passive: true });
 window.addEventListener('resize', syncMobileCartBar, { passive: true });
+
+
+// Bulletproof 18+ gate unlock (capture phase + direct fallback)
+(() => {
+  function forceUnlockAgeGate(ev) {
+    if (ev) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+    }
+    try {
+      sessionStorage.setItem('studyMaterialAdultConfirmed', 'yes');
+      sessionStorage.setItem('exclusiveMembershipAdultConfirmed', 'yes');
+    } catch (_) {}
+    const gate = document.getElementById('ageGate');
+    if (gate) {
+      gate.hidden = true;
+      gate.style.setProperty('display', 'none', 'important');
+      gate.setAttribute('aria-hidden', 'true');
+    }
+    document.body.classList.remove('age-locked');
+    document.body.style.overflow = '';
+  }
+
+  function forceLeaveAgeGate(ev) {
+    if (ev) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+    }
+    const gate = document.getElementById('ageGate');
+    if (gate) {
+      gate.hidden = false;
+      gate.style.setProperty('display', 'grid', 'important');
+      gate.innerHTML = '<div class="age-gate-card"><div class="age-gate-mark">18<span>+</span></div><h1>Access <i>restricted.</i></h1><p>This website is strictly for adults aged 18 and above. You cannot continue.</p></div>';
+    }
+    document.body.classList.add('age-locked');
+  }
+
+  document.addEventListener('click', ev => {
+    if (ev.target && ev.target.closest('#confirmAdult')) {
+      forceUnlockAgeGate(ev);
+    } else if (ev.target && ev.target.closest('#leaveSite')) {
+      forceLeaveAgeGate(ev);
+    }
+  }, true);
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('confirmAdult');
+    const leave = document.getElementById('leaveSite');
+    if (btn) btn.onclick = forceUnlockAgeGate;
+    if (leave) leave.onclick = forceLeaveAgeGate;
+  });
+})();

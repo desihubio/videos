@@ -1056,3 +1056,7 @@ input,textarea,select,[contenteditable="true"],.video-modal video,.lightbox vide
 .age-gate{z-index:99999 !important;pointer-events:auto !important;}
 .age-gate-card{position:relative;z-index:100000;pointer-events:auto !important;}
 .age-gate-card button{position:relative;z-index:100001;pointer-events:auto !important;touch-action:manipulation;}
+
+/* v3: Guarantee [hidden] hides ageGate and buttons stay clickable */
+.age-gate[hidden]{display:none !important;visibility:hidden !important;pointer-events:none !important;}
+#confirmAdult,#leaveSite{cursor:pointer !important;pointer-events:auto !important;position:relative !important;z-index:2147483647 !important;}
