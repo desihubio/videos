@@ -865,7 +865,7 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
       }
       if (statusTitle) statusTitle.textContent = 'After completing the payment you will be redirected to TELEGRAM.';
       if (statusSub) statusSub.textContent = 'Complete ₹49 UPI payment, then tap below to copy your Membership ID and open Telegram.';
-      if (continueBtn) continueBtn.innerHTML = 'CONTINUE TO TELEGRAM <span>→</span>';
+      if (continueBtn) continueBtn.innerHTML = 'CONTINUE TO TELEGRAM';
       if (foot) foot.textContent = 'After completing the payment you will be redirected to TELEGRAM.';
       if (telegramLink) telegramLink.href = 'https://t.me/lustylailabot?start=website';
       if (handoffMsg) handoffMsg.textContent = 'After completing the payment you will be redirected to TELEGRAM. Your membership reference is copied — paste it in @lustylailabot to activate.';
@@ -873,7 +873,7 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
       if (autoNote) {
         autoNote.innerHTML = "<b>You'll be redirected automatically</b><span>Once payment is complete, you'll get direct Google Drive access.</span>";
       }
-      if (continueBtn) continueBtn.innerHTML = 'COPY ORDER ID & CONTINUE <span>→</span>';
+      if (continueBtn) continueBtn.innerHTML = 'COPY ORDER ID & CONTINUE';
       if (foot) foot.textContent = 'After payment, copy your Order ID & continue to Telegram for direct Google Drive delivery.';
     }
   }

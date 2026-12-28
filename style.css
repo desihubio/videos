@@ -1542,3 +1542,32 @@ img, video {
     padding:11px 16px !important;
   }
 }
+
+
+/* v35: Sticky footer inside folderPickerModal so DONE is always visible + no arrow clutter */
+.folder-picker-card{
+  display:flex !important;
+  flex-direction:column !important;
+  max-height:92dvh !important;
+  overflow:hidden !important;
+  padding-bottom:14px !important;
+}
+.folder-picker-card .catalog-toolbar{
+  flex-shrink:0 !important;
+}
+.folder-picker-card .folder-grid{
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  overflow-y:auto !important;
+}
+.folder-picker-card .catalog-foot.picker-summary-foot{
+  position:sticky !important;
+  bottom:0 !important;
+  z-index:5 !important;
+  flex-shrink:0 !important;
+  margin-top:10px !important;
+  padding:10px 4px 2px !important;
+  background:linear-gradient(180deg,rgba(19,8,16,.88) 0%,#12070e 35%) !important;
+  backdrop-filter:blur(8px) !important;
+}
