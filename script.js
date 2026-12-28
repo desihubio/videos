@@ -744,3 +744,14 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
     else if (categoryModal.classList.contains('open')) closeCategory();
   });
 })();
+
+
+(() => {
+  const openBtn = document.getElementById('openFolderPickerBtn');
+  if (openBtn) {
+    openBtn.addEventListener('click', () => {
+      if (typeof render === 'function') render();
+      openModal('folderPickerModal');
+    });
+  }
+})();

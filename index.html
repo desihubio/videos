@@ -6,7 +6,7 @@
 <title>Study Material | Exclusive Folder Checkout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=omen-clean-28">
+<link rel="stylesheet" href="style.css?v=omen-clean-29">
 </head>
 <body>
 <!-- Mandatory age gate: visitors must confirm before viewing the collection -->
@@ -26,10 +26,10 @@
   <a class="logo" href="#home"><span class="logo-symbol">S<span>M</span></span><span>STUDY<em>MATERIAL</em></span></a>
   <nav id="nav">
     <a class="current" href="#home">Home</a>
-    <a class="nav-exclusive-membership" href="#membership">EXCLUSIVE MEMBERSHIP</a>
+    <a href="#membership">EXCLUSIVE MEMBERSHIP</a>
     <a href="#demo-videos">Demo Videos</a>
     <a href="#catalog">Folders (105)</a>
-    <a href="#footer" id="supportNavLink">HELP</a>
+    <a class="nav-help-highlight" href="#footer" id="supportNavLink">HELP</a>
     <span class="age">18+ ONLY</span>
   </nav>
 </header>
@@ -41,7 +41,7 @@
     <h1>THE<br>EXCLUSIVE<br><i>COLLECTION.</i></h1>
     <p class="hero-sub hero-sub-rich"><strong>130+ GB</strong> exclusive folder collection. Pick your favourite folders, review your bundle, and checkout with <span class="hero-sub-accent">direct Google Drive delivery</span>.</p>
     <div class="hero-pills"><span>✦ 130+ GB Collection</span><span>✦ Direct Drive Delivery</span><span>✦ Fast Order Summary</span></div>
-    <a class="primary-link" href="#catalog">SELECT YOUR FOLDERS <b>↗</b></a>
+    <a class="primary-link" href="#membership">EXPLORE ACCESS <b>↗</b></a>
   </div>
   <div class="hero-art hero-photo" aria-label="Study Material promotional artwork">
     <img src="hero.png" alt="Study Material red neon collection artwork">
@@ -135,25 +135,14 @@
   <div class="section-heading">
     <div>
       <span class="eyebrow">130+ GB · 105 FOLDERS</span>
-      <h2>Select your <i>folders.</i></h2>
-      <p class="section-intro">Pick your folders below. Get <strong>direct Google Drive links</strong> after payment verification.</p>
+      <h2>Folder <i>pricing &amp; bundles.</i></h2>
+      <p class="section-intro">Direct Google Drive links after payment verification.</p>
     </div>
     <div class="cart-status" id="cartStatus">YOUR CART <b id="cartCount">0</b></div>
   </div>
-  <div class="catalog-layout">
-    <div class="catalog-main">
-      <div class="catalog-toolbar">
-        <div class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Find a folder by number or name"></div>
-        <div class="bulk-actions"><button id="selectAll" type="button">SELECT ALL 105</button><button id="clearSelection" type="button">REMOVE ALL</button></div>
-      </div>
-      <div class="folder-grid" id="folderGrid"></div>
-      <div class="catalog-foot"><span id="selectionHint">Choose your folders to see the live total.</span><span>105 FOLDERS · 130+ GB</span></div>
-    </div>
-    <aside class="cart-panel">
-      <div class="panel-title"><span>YOUR SELECTION</span><span class="live-dot"></span></div>
-      <div class="cart-big"><b id="selectedNum">0</b><span>FOLDERS<br>SELECTED</span></div>
-      <div class="cart-progress"><span id="progressBar"></span></div>
-      <div class="progress-copy"><span id="remainingText">Choose at least 1 folder to continue</span><span id="progressPercent">0%</span></div>
+  <div class="catalog-compact-layout">
+    <div class="price-card-box">
+      <div class="panel-title"><span>FOLDER PRICE LIST</span><span class="live-dot"></span></div>
       <div class="price-list">
         <div><span>01 FOLDER</span><b>₹100</b></div>
         <div><span>02—05 FOLDERS</span><b>₹300</b></div>
@@ -161,6 +150,13 @@
         <div><span>11—20 FOLDERS</span><b>₹700</b></div>
         <div><span>21—105 FOLDERS</span><b>₹1,000</b></div>
       </div>
+      <button class="open-folders-btn" id="openFolderPickerBtn" type="button">OPEN FOLDER SELECTION POPUP (105) <b>↗</b></button>
+    </div>
+    <aside class="cart-panel">
+      <div class="panel-title"><span>YOUR SELECTION</span><span class="live-dot"></span></div>
+      <div class="cart-big"><b id="selectedNum">0</b><span>FOLDERS<br>SELECTED</span></div>
+      <div class="cart-progress"><span id="progressBar"></span></div>
+      <div class="progress-copy"><span id="remainingText">Choose at least 1 folder to continue</span><span id="progressPercent">0%</span></div>
       <div class="size-line"><span>TOTAL SIZE</span><b id="selectedSize">0 GB</b></div>
       <div class="total-line"><span>ESTIMATED TOTAL</span><b id="estimatedTotal">—</b></div>
       <p class="pricing-note" id="pricingNote">Select folders to see your total.</p>
@@ -196,6 +192,22 @@
 </div></div>
 
 <!-- Step 1: order review popup -->
+<div class="modal" id="folderPickerModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="folderPickerTitle">
+  <div class="modal-card folder-picker-card">
+    <button class="modal-close" data-close="folderPickerModal" aria-label="Close folder selection">×</button>
+    <span class="eyebrow">105 FOLDERS · 130+ GB</span>
+    <h2 id="folderPickerTitle">Select your <i>folders.</i></h2>
+    <div class="catalog-toolbar">
+      <div class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Find a folder by number or name"></div>
+      <div class="bulk-actions"><button id="selectAll" type="button">SELECT ALL 105</button><button id="clearSelection" type="button">REMOVE ALL</button></div>
+    </div>
+    <div class="folder-grid" id="folderGrid"></div>
+    <div class="catalog-foot">
+      <span id="selectionHint">Choose your folders to see the live total.</span>
+      <button type="button" class="picker-done-btn" data-close="folderPickerModal">DONE ✓</button>
+    </div>
+  </div>
+</div>
 <div class="modal" id="reviewModal" aria-hidden="true"><div class="modal-card">
   <button class="modal-close" data-close="reviewModal">×</button><span class="eyebrow">STEP 01 / ORDER REVIEW</span><h2>Your selected <i>folders.</i></h2>
   <div class="modal-folder-list" id="modalFolderList"></div>
@@ -320,5 +332,5 @@
   });
 })();
 </script>
-<script src="script.js?v=omen-clean-28"></script>
+<script src="script.js?v=omen-clean-29"></script>
 </body></html>

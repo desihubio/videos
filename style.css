@@ -1370,3 +1370,93 @@ img, video {
   transform:translateY(-1px);
   box-shadow:0 0 22px rgba(255,23,72,.58);
 }
+
+
+/* v29: Normal EXCLUSIVE MEMBERSHIP nav, highlighted HELP nav, popup folder picker */
+.header nav a.nav-exclusive-membership{
+  padding:0 !important;
+  border:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+  color:#e8dce0 !important;
+  font-weight:700 !important;
+  letter-spacing:0 !important;
+}
+.header nav a.nav-exclusive-membership:hover{
+  color:#ff6985 !important;
+  transform:none !important;
+  box-shadow:none !important;
+}
+.header nav a.nav-help-highlight{
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  padding:8px 14px !important;
+  border:1px solid #ff7890 !important;
+  border-radius:7px !important;
+  background:linear-gradient(105deg,#ff1748,#a90034) !important;
+  color:#fff !important;
+  font-weight:900 !important;
+  letter-spacing:.7px !important;
+  box-shadow:0 0 18px rgba(255,23,72,.45) !important;
+}
+.header nav a.nav-help-highlight:after{display:none !important;}
+.header nav a.nav-help-highlight:hover{
+  transform:translateY(-1px);
+  box-shadow:0 0 24px rgba(255,23,72,.7) !important;
+}
+
+.catalog-compact-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(290px,.9fr);
+  gap:24px;
+  align-items:start;
+}
+.price-card-box{
+  padding:22px;
+  border:1px solid #8d2548;
+  border-radius:14px;
+  background:linear-gradient(145deg,#1d0a15,#0d080c);
+  box-shadow:0 0 26px rgba(255,23,72,.2);
+}
+.price-card-box .price-list{
+  margin:16px 0 20px;
+}
+.open-folders-btn{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:16px 20px;
+  border-radius:10px;
+  border:1px solid #ff9caf;
+  background:linear-gradient(105deg,#ff1748,#a90034);
+  color:#fff;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:1px;
+  box-shadow:0 0 26px rgba(255,23,72,.48);
+  cursor:pointer;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.open-folders-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 34px rgba(255,23,72,.72);
+}
+.open-folders-btn:active{transform:scale(.98)}
+.folder-picker-card{
+  width:min(100%,920px) !important;
+  max-height:90dvh !important;
+}
+.picker-done-btn{
+  padding:8px 16px !important;
+  border-radius:6px !important;
+  background:linear-gradient(105deg,#ff1748,#a90034) !important;
+  color:#fff !important;
+  font-weight:900 !important;
+  letter-spacing:.8px !important;
+}
+@media(max-width:850px){
+  .catalog-compact-layout{grid-template-columns:1fr;}
+}
