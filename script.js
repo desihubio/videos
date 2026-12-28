@@ -226,7 +226,10 @@ function render() {
   const left = Math.max(0, 1 - n);
   $('cartCount').textContent = n;
   $('selectedNum').textContent = n;
-  $('selectionHint').textContent = n ? `${n} folder${n === 1 ? '' : 's'} selected` : 'No folders selected yet.';
+  if ($('selectionHint')) $('selectionHint').textContent = n ? `${n} folder${n === 1 ? '' : 's'} selected` : 'No folders selected yet.';
+  if ($('pickerFoldersCount')) $('pickerFoldersCount').textContent = String(n);
+  if ($('pickerSizeTotal')) $('pickerSizeTotal').textContent = sz;
+  if ($('pickerPriceTotal')) $('pickerPriceTotal').textContent = p === null ? '₹0' : `₹${p}`;
   $('remainingText').textContent = left
     ? 'Choose at least 1 folder to continue'
     : n === folders.length

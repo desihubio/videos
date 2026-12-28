@@ -1473,3 +1473,72 @@ img, video {
   .header nav{flex:1 0 100% !important;overflow-x:auto !important;scrollbar-width:none;padding:6px 0 2px !important;}
   .header nav::-webkit-scrollbar{display:none;}
 }
+
+
+/* v33: Styled picker summary bar (Folders, Total Size, Total Price) */
+.catalog-foot.picker-summary-foot{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:12px !important;
+  flex-wrap:wrap !important;
+  padding-top:14px !important;
+  margin-top:14px !important;
+  border-top:1px solid #5c1a31 !important;
+}
+.picker-summary-pills{
+  display:flex !important;
+  align-items:center !important;
+  gap:8px !important;
+  flex-wrap:wrap !important;
+  flex:1 1 auto !important;
+}
+.picker-pill{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:2px !important;
+  padding:7px 12px !important;
+  border-radius:9px !important;
+  background:linear-gradient(145deg,#210b17,#12070e) !important;
+  border:1px solid #6b1d38 !important;
+  min-width:86px !important;
+}
+.picker-pill small{
+  font-size:8.5px !important;
+  font-weight:800 !important;
+  letter-spacing:1.1px !important;
+  color:#d9aebc !important;
+  line-height:1.1 !important;
+}
+.picker-pill b{
+  font:700 14px/1.15 Oswald,sans-serif !important;
+  color:#fff !important;
+  letter-spacing:.4px !important;
+}
+.picker-pill.accent{
+  border-color:#ff4268 !important;
+  background:radial-gradient(circle at 80% 20%,rgba(255,23,72,.28),transparent 70%),linear-gradient(145deg,#35091d,#16070f) !important;
+  box-shadow:0 0 16px rgba(255,23,72,.25) !important;
+}
+.picker-pill.accent b{
+  color:#ff8ea6 !important;
+}
+@media(max-width:540px){
+  .catalog-foot.picker-summary-foot{
+    flex-direction:column !important;
+    align-items:stretch !important;
+  }
+  .picker-summary-pills{
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:6px !important;
+  }
+  .picker-pill{
+    min-width:0 !important;
+    padding:7px 8px !important;
+  }
+  .picker-done-btn{
+    width:100% !important;
+    padding:11px 16px !important;
+  }
+}
