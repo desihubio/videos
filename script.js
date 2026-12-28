@@ -755,3 +755,154 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
     });
   }
 })();
+
+
+(() => {
+  let isMembershipPayment = false;
+  let handlingPopState = false;
+  const trackedModals = [
+    'demoCategoryModal',
+    'videoModal',
+    'folderPickerModal',
+    'reviewModal',
+    'paymentModal',
+    'finalModal',
+    'supportModal'
+  ];
+
+  const origOpenModal = typeof openModal === 'function' ? openModal : null;
+  const origCloseModal = typeof closeModal === 'function' ? closeModal : null;
+
+  function getOpenTrackedModal() {
+    for (let i = trackedModals.length - 1; i >= 0; i--) {
+      const id = trackedModals[i];
+      const el = document.getElementById(id);
+      if (!el) continue;
+      if (el.classList.contains('open')) return id;
+    }
+    return null;
+  }
+
+  function pushModalHistory(id) {
+    if (handlingPopState) return;
+    try {
+      history.pushState({ modalId: id }, '', window.location.href);
+    } catch (_) {}
+  }
+
+  // Wrap openModal & closeModal for history support
+  if (origOpenModal && origCloseModal) {
+    window.openModal = function(id) {
+      origOpenModal(id);
+      if (trackedModals.includes(id)) pushModalHistory(id);
+    };
+    window.closeModal = function(id) {
+      origCloseModal(id);
+    };
+  }
+
+  // Also hook demoCategoryModal & videoModal open/close via MutationObserver so back button closes them too
+  const demoCatEl = document.getElementById('demoCategoryModal');
+  const vidModEl = document.getElementById('videoModal');
+  [demoCatEl, vidModEl].forEach(el => {
+    if (!el) return;
+    let wasOpen = el.classList.contains('open');
+    const obs = new MutationObserver(() => {
+      const nowOpen = el.classList.contains('open');
+      if (nowOpen && !wasOpen && !handlingPopState) {
+        pushModalHistory(el.id);
+      }
+      wasOpen = nowOpen;
+    });
+    obs.observe(el, { attributes: true, attributeFilter: ['class'] });
+  });
+
+  window.addEventListener('popstate', () => {
+    const openId = getOpenTrackedModal();
+    if (!openId) return;
+    handlingPopState = true;
+    try {
+      if (openId === 'videoModal') {
+        document.getElementById('videoModalClose')?.click();
+      } else if (openId === 'demoCategoryModal') {
+        document.getElementById('demoCategoryClose')?.click();
+      } else {
+        window.closeModal(openId);
+      }
+    } finally {
+      setTimeout(() => { handlingPopState = false; }, 60);
+    }
+  });
+
+  // Membership ₹49 QR Payment flow
+  const memBtn = document.getElementById('openMembershipPayBtn');
+  function setMembershipQrMode(active) {
+    isMembershipPayment = active;
+    const autoNote = document.querySelector('.qr-gw-auto-note');
+    const statusTitle = document.getElementById('qrStatusTitle');
+    const statusSub = document.getElementById('qrStatusSub');
+    const continueBtn = document.getElementById('sendOrderToTelegram');
+    const foot = document.querySelector('.qr-gw-foot');
+    const telegramLink = document.getElementById('openTelegramBot');
+    const handoffMsg = document.getElementById('telegramHandoffMessage');
+
+    if (active) {
+      const orderId = 'MEM-' + Date.now().toString(36).toUpperCase().slice(-6);
+      const idEl = document.getElementById('currentOrderId');
+      if (idEl) idEl.textContent = orderId;
+      if (document.getElementById('payAmount')) document.getElementById('payAmount').textContent = '49';
+      if (document.getElementById('upiPayAmount')) document.getElementById('upiPayAmount').textContent = '49';
+      if (document.getElementById('payUpi')) document.getElementById('payUpi').textContent = UPI_ID;
+      const upiLink = document.getElementById('upiPay');
+      if (upiLink) {
+        upiLink.href = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent('Gyan Kumar Gupta')}&am=49&cu=INR&tn=${encodeURIComponent('Exclusive Membership 7 Days')}`;
+      }
+      if (autoNote) {
+        autoNote.innerHTML = '<b>After completing the payment you will be redirected to TELEGRAM.</b><span>7-day exclusive membership verification via @lustylailabot.</span>';
+      }
+      if (statusTitle) statusTitle.textContent = 'After completing the payment you will be redirected to TELEGRAM.';
+      if (statusSub) statusSub.textContent = 'Complete ₹49 UPI payment, then tap below to copy your Membership ID and open Telegram.';
+      if (continueBtn) continueBtn.innerHTML = 'CONTINUE TO TELEGRAM <span>→</span>';
+      if (foot) foot.textContent = 'After completing the payment you will be redirected to TELEGRAM.';
+      if (telegramLink) telegramLink.href = 'https://t.me/lustylailabot?start=website';
+      if (handoffMsg) handoffMsg.textContent = 'After completing the payment you will be redirected to TELEGRAM. Your membership reference is copied — paste it in @lustylailabot to activate.';
+    } else {
+      if (autoNote) {
+        autoNote.innerHTML = "<b>You'll be redirected automatically</b><span>Once payment is complete, you'll get direct Google Drive access.</span>";
+      }
+      if (continueBtn) continueBtn.innerHTML = 'COPY ORDER ID & CONTINUE <span>→</span>';
+      if (foot) foot.textContent = 'After payment, copy your Order ID & continue to Telegram for direct Google Drive delivery.';
+    }
+  }
+
+  if (memBtn) {
+    memBtn.addEventListener('click', () => {
+      setMembershipQrMode(true);
+      window.openModal('paymentModal');
+    });
+  }
+
+  // Reset to folder mode when opening payment from folder checkout
+  const toDetailsBtn = document.getElementById('toDetails');
+  if (toDetailsBtn) {
+    toDetailsBtn.addEventListener('click', () => {
+      setMembershipQrMode(false);
+    }, true);
+  }
+
+  // Handle continue button in membership QR mode
+  const sendBtn = document.getElementById('sendOrderToTelegram');
+  if (sendBtn) {
+    sendBtn.addEventListener('click', async (e) => {
+      if (!isMembershipPayment) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const orderId = document.getElementById('currentOrderId')?.textContent || 'MEM-XXXXXX';
+      const msg = `🎟️ EXCLUSIVE MEMBERSHIP (₹49 / 7 DAYS)\nOrder ID: ${orderId}\nPayment completed. Please activate my membership.`;
+      try { await navigator.clipboard.writeText(msg); } catch (_) {}
+      if (typeof stopQrTimer === 'function') stopQrTimer();
+      window.closeModal('paymentModal');
+      window.openModal('finalModal');
+    }, true);
+  }
+})();

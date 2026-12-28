@@ -1460,3 +1460,16 @@ img, video {
 @media(max-width:850px){
   .catalog-compact-layout{grid-template-columns:1fr;}
 }
+
+
+/* v30: Single-line compact header nav so HELP never wraps to 2nd line */
+.header{flex-wrap:nowrap !important;gap:12px !important;padding:0 3.5% !important;}
+.header nav{flex-wrap:nowrap !important;gap:clamp(10px,1.5vw,22px) !important;white-space:nowrap !important;}
+.header nav a{font-size:11.5px !important;flex-shrink:0 !important;}
+.header nav a.nav-help-highlight{padding:7px 12px !important;font-size:11px !important;}
+.age{flex-shrink:0 !important;padding:7px 10px !important;font-size:9.5px !important;}
+@media(max-width:900px){
+  .header{flex-wrap:wrap !important;height:auto !important;padding:10px 4% !important;}
+  .header nav{flex:1 0 100% !important;overflow-x:auto !important;scrollbar-width:none;padding:6px 0 2px !important;}
+  .header nav::-webkit-scrollbar{display:none;}
+}
