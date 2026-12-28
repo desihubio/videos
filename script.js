@@ -850,7 +850,9 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
     const handoffMsg = document.getElementById('telegramHandoffMessage');
 
     if (active) {
-      const orderId = 'MEM-' + Date.now().toString(36).toUpperCase().slice(-6);
+      const randPart = Math.random().toString(36).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(2, 5);
+      const timePart = Date.now().toString(36).toUpperCase().slice(-3);
+      const orderId = `MEM-${timePart}${randPart}`;
       const idEl = document.getElementById('currentOrderId');
       if (idEl) idEl.textContent = orderId;
       if (document.getElementById('payAmount')) document.getElementById('payAmount').textContent = '49';
@@ -868,9 +870,9 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
       if (telegramLink) telegramLink.href = 'https://t.me/lustylailabot?start=website';
       const finalEyebrow = document.querySelector('#finalModal .eyebrow');
       if (finalEyebrow) finalEyebrow.textContent = `ORDER ID: ${orderId}`;
-      if (handoffMsg) handoffMsg.textContent = 'Your membership reference is copied — just paste your membership reference in @lustylailabot to activate.';
+      if (handoffMsg) handoffMsg.textContent = 'Your membership reference is copied — paste it in @lustylailabot to activate.';
       const finalSmall = document.querySelector('#finalModal .final-card > small');
-      if (finalSmall) finalSmall.textContent = 'Just paste your membership reference into the Telegram chatbox and send — no need to tap Start again if already started.';
+      if (finalSmall) finalSmall.textContent = 'Open the Telegram chatbox and send — no need to tap Start again if already started.';
     } else {
       if (autoNote) {
         autoNote.style.display = '';
@@ -910,8 +912,10 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
       if (!isMembershipPayment) return;
       e.preventDefault();
       e.stopImmediatePropagation();
-      const orderId = document.getElementById('currentOrderId')?.textContent || 'MEM-XXXXXX';
-      const msg = `🎟️ EXCLUSIVE MEMBERSHIP (₹49 / 7 DAYS)\nOrder ID: ${orderId}\nPayment completed. Please activate my membership.`;
+      const liveOrderId = (document.getElementById('currentOrderId')?.textContent || '').trim() || ('MEM-' + Date.now().toString(36).toUpperCase().slice(-6));
+      const finalEyebrow = document.querySelector('#finalModal .eyebrow');
+      if (finalEyebrow) finalEyebrow.textContent = `ORDER ID: ${liveOrderId}`;
+      const msg = `🎟️ EXCLUSIVE MEMBERSHIP (₹49 / 7 DAYS)\nOrder ID: ${liveOrderId}\nPayment completed. Please activate my membership.`;
       try { await navigator.clipboard.writeText(msg); } catch (_) {}
       if (typeof stopQrTimer === 'function') stopQrTimer();
       window.closeModal('paymentModal');
