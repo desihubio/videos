@@ -1,3 +1,4 @@
+(() => {
 // Age confirmation
 const ageGate = document.getElementById('ageGate');
 const confirmed = sessionStorage.getItem('studyMaterialAdultConfirmed') === 'yes';
@@ -53,7 +54,7 @@ document.addEventListener('keydown', e => {
 lightbox.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
 lightbox.addEventListener('touchend', e => { const dx = e.changedTouches[0].screenX - touchStartX; if (Math.abs(dx) > 45) moveGallery(dx < 0 ? 1 : -1); }, { passive: true });
 document.querySelectorAll('video').forEach(v => v.addEventListener('contextmenu', e => e.preventDefault()));
-
+})();
 
 // Six premium demo categories, five videos per category (video1.mp4 to video30.mp4).
 (() => {
@@ -308,7 +309,7 @@ document.querySelectorAll('video').forEach(video =>
 );
 
 // Require an explicit 18+ confirmation before exposing any page content.
-const ageGate = $('ageGate');
+const catalogAgeGate = $('ageGate');
 function unlockAgeGate() {
   try { sessionStorage.setItem('studyMaterialAdultConfirmed', 'yes'); } catch (e) {}
   if (ageGate) {
@@ -681,7 +682,7 @@ try {
 }
 
 // In-page image/video lightbox
-const gallerySets = {
+const catalogGallerySets = {
   previews: [
     ...Array.from({ length: 4 }, (_, i) => ({
       src: `screenshot${i + 1}.png`,
@@ -702,7 +703,7 @@ const gallerySets = {
 let activeGallery = 'previews',
   activeImage = 0,
   touchStartX = 0;
-const lightbox = $('lightbox');
+const catalogLightbox = $('lightbox');
 
 function showGalleryImage() {
   const item = gallerySets[activeGallery][activeImage];
