@@ -883,7 +883,11 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
       if (idEl) idEl.textContent = orderId;
       if (document.getElementById('payAmount')) document.getElementById('payAmount').textContent = '49';
       if (document.getElementById('payUpi')) document.getElementById('payUpi').textContent = UPI_ID;
-      if (upiPayBtn) upiPayBtn.style.display = 'none';
+      if (upiPayBtn) {
+        upiPayBtn.style.display = '';
+        upiPayBtn.textContent = 'PAY ₹49 WITH UPI APP';
+        upiPayBtn.href = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent('Lusty Laila')}&am=49&cu=INR&tn=${encodeURIComponent('VIP Membership')}`;
+      }
       if (autoNote) autoNote.style.display = 'none';
       if (statusBox) statusBox.style.display = 'none';
       if (continueBtn) continueBtn.innerHTML = 'CONTINUE TO TELEGRAM';
@@ -896,7 +900,10 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
       if (handoffMsg) handoffMsg.textContent = 'Tap Continue to Telegram and send your payment screenshot or UTR in the bot.';
       if (finalSmall) finalSmall.textContent = 'Keep this button visible if your browser blocks automatic redirects.';
     } else {
-      if (upiPayBtn) upiPayBtn.style.display = '';
+      if (upiPayBtn) {
+        upiPayBtn.style.display = '';
+        upiPayBtn.innerHTML = 'PAY ₹<span id="upiPayAmount">100</span> WITH UPI APP';
+      }
       if (autoNote) {
         autoNote.style.display = '';
         autoNote.innerHTML = "<b>You'll be redirected automatically</b><span>Once payment is complete, you'll get direct Google Drive access.</span>";
