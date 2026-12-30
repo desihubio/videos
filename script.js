@@ -793,15 +793,19 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
     } catch (_) {}
   }
 
-  // Wrap openModal & closeModal for history support
+  // Wrap openModal & closeModal for history support (keep both window and local bindings safe)
   if (origOpenModal && origCloseModal) {
-    window.openModal = function(id) {
+    const wrappedOpenModal = function(id) {
       origOpenModal(id);
       if (trackedModals.includes(id)) pushModalHistory(id);
     };
-    window.closeModal = function(id) {
+    const wrappedCloseModal = function(id) {
       origCloseModal(id);
     };
+    window.openModal = wrappedOpenModal;
+    window.closeModal = wrappedCloseModal;
+    try { openModal = wrappedOpenModal; } catch (_) {}
+    try { closeModal = wrappedCloseModal; } catch (_) {}
   }
 
   // Also hook demoCategoryModal & videoModal open/close via MutationObserver so back button closes them too
@@ -982,6 +986,20 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
   document.addEventListener('click', (e) => {
     if (e.target && e.target.closest('#openFolderPickerBtn')) {
       openPickerNow(e);
+      return;
+    }
+    const reviewTarget = e.target && e.target.closest('#reviewOrder, #mobileReviewBtn');
+    if (reviewTarget) {
+      if (reviewTarget.id === 'reviewOrder' && reviewTarget.disabled) return;
+      e.preventDefault();
+      try { if (typeof updateOrder === 'function') updateOrder(); } catch (_) {}
+      const revModal = document.getElementById('reviewModal');
+      if (revModal) {
+        revModal.classList.add('open');
+        revModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        try { history.pushState({ modalId: 'reviewModal' }, '', window.location.href); } catch (_) {}
+      }
     }
   }, true);
 })();
