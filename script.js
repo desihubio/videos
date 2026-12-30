@@ -403,8 +403,8 @@ function updateOrder() {
   $('payAmount').textContent = p;
   ensureOrderId();
   $('payUpi').textContent = UPI_ID;
-  $('upiPayAmount').textContent = p;
-  $('upiPay').href = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent('Gyan Kumar Gupta')}&am=${p}&cu=INR&tn=${encodeURIComponent('Study Material Order')}`;
+  if ($('upiPayAmount')) $('upiPayAmount').textContent = p;
+  if ($('upiPay')) $('upiPay').href = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent('Gyan Kumar Gupta')}&am=${p}&cu=INR&tn=${encodeURIComponent('Study Material Order')}`;
 }
 
 $('search').addEventListener('input', render);
@@ -435,40 +435,38 @@ $('reviewOrder').addEventListener('click', () => {
   updateOrder();
   openModal('reviewModal');
 });
-$('toDetails').type = 'button';
-$('toDetails').addEventListener('click', async event => {
-  event.preventDefault();
-  if (!selected.size) {
-    alert('Please select at least one folder first.');
-    return;
-  }
-  updateOrder();
-  const summary = makeOrderSummary();
-  try {
-    await navigator.clipboard.writeText(summary);
-  } catch (error) {
-    const temp = document.createElement('textarea');
-    temp.value = summary;
-    temp.style.position = 'fixed';
-    temp.style.opacity = '0';
-    document.body.appendChild(temp);
-    temp.focus();
-    temp.select();
-    try { document.execCommand('copy'); } catch (e) {}
-    document.body.removeChild(temp);
-  }
-  const orderId = ensureOrderId();
-  const finalEyebrow = document.querySelector('#finalModal .eyebrow');
-  if (finalEyebrow) finalEyebrow.textContent = `ORDER ID: ${orderId} · DETAILS COPIED`;
-  const handoffMsg = document.getElementById('telegramHandoffMessage');
-  if (handoffMsg) handoffMsg.textContent = 'Your complete folder list, total size, and price have been copied. Open Telegram, paste them into the bot chat, and complete your payment there to receive your Google Drive links.';
-  const finalSmall = document.querySelector('#finalModal .final-card > small');
-  if (finalSmall) finalSmall.textContent = 'Tap the button above, paste the copied order details into @lustylailabot, and send.';
-  const telegramLink = document.getElementById('openTelegramBot');
-  if (telegramLink) telegramLink.href = 'https://t.me/lustylailabot?start=folders';
-  closeModal('reviewModal');
-  openModal('finalModal');
-});
+const toDetailsEl = $('toDetails');
+if (toDetailsEl) {
+  toDetailsEl.addEventListener('click', event => {
+    if (!selected.size) {
+      event.preventDefault();
+      alert('Please select at least one folder first.');
+      return;
+    }
+    updateOrder();
+    const orderId = ensureOrderId();
+    const summary = makeOrderSummary();
+    toDetailsEl.href = 'https://t.me/lustylailabot?start=folders';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(summary).catch(() => {});
+    }
+    try {
+      const temp = document.createElement('textarea');
+      temp.value = summary;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.focus();
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+    } catch (e) {}
+    const badge = $('reviewOrderBadge');
+    if (badge) badge.textContent = `ORDER ID: ${orderId} · COPIED`;
+    const status = $('reviewCopyStatus');
+    if (status) status.textContent = `Copied (${orderId}) — paste into @lustylailabot and send.`;
+  });
+}
 $('copyUpi').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(UPI_ID);

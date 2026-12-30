@@ -6,7 +6,7 @@
 <title>Lusty Laila | Exclusive Folder Checkout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=omen-clean-55">
+<link rel="stylesheet" href="style.css?v=omen-clean-56">
 </head>
 <body>
 <!-- Mandatory age gate: visitors must confirm before viewing the collection -->
@@ -246,11 +246,14 @@
   </div>
 </div>
 <div class="modal" id="reviewModal" aria-hidden="true"><div class="modal-card">
-  <button class="modal-close" data-close="reviewModal">×</button><span class="eyebrow">STEP 01 / ORDER REVIEW</span><h2>Your selected <i>folders.</i></h2>
+  <button class="modal-close" data-close="reviewModal">×</button>
+  <span class="eyebrow" id="reviewOrderBadge">ORDER REVIEW · READY FOR TELEGRAM</span>
+  <h2>Your selected <i>folders.</i></h2>
   <div class="modal-folder-list" id="modalFolderList"></div>
   <div class="modal-total"><span id="reviewCount">0 folders</span><b id="reviewTotal">₹0</b></div>
-  <p class="modal-muted">Tap below to copy your full order details and continue to Telegram for payment &amp; delivery.</p>
-  <button class="modal-primary" id="toDetails">COPY DETAILS &amp; CONTINUE TO TELEGRAM</button>
+  <p class="modal-muted" id="reviewCopyHint">Tap below to copy your full folder list, size &amp; price, and open Telegram to complete payment.</p>
+  <a class="modal-primary final-link" id="toDetails" href="https://t.me/lustylailabot?start=folders" target="_blank" rel="noopener noreferrer">COPY DETAILS &amp; OPEN TELEGRAM</a>
+  <small class="modal-muted" id="reviewCopyStatus" style="display:block;margin-top:10px;text-align:center;">Paste the copied details into @lustylailabot and send.</small>
 </div></div>
 
 <!-- Step 2: payment popup -->
@@ -356,5 +359,5 @@
   });
 })();
 </script>
-<script src="script.js?v=omen-clean-55"></script>
+<script src="script.js?v=omen-clean-56"></script>
 </body></html>
