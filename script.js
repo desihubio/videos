@@ -488,7 +488,6 @@ function makeOrderSummary() {
     '🛍️ NEW EXCLUSIVE FOLDER ORDER',
     '━━━━━━━━━━━━━━━━━━━━━━',
     `🆔 Order ID: ${orderId}`,
-    `🏷️ Brand: Lusty Laila`,
     '',
     `📂 Selected Folders (${n}):`,
     ...items,
@@ -496,8 +495,7 @@ function makeOrderSummary() {
     `📦 Total Quantity: ${n} folder${n === 1 ? '' : 's'}`,
     `💾 Total Size: ${totalSizeLabel()}`,
     `💰 Total Price: ₹${p}`,
-    '━━━━━━━━━━━━━━━━━━━━━━',
-    'Please share the payment details in the bot so I can complete this order and receive my Google Drive links.'
+    '━━━━━━━━━━━━━━━━━━━━━━'
   ].join('\n');
 }
 
