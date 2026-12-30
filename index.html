@@ -6,7 +6,7 @@
 <title>Lusty Laila | Exclusive Folder Checkout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=omen-clean-51">
+<link rel="stylesheet" href="style.css?v=omen-clean-52">
 </head>
 <body>
 <!-- Mandatory age gate: visitors must confirm before viewing the collection -->
@@ -245,8 +245,8 @@
   <button class="modal-close" data-close="reviewModal">×</button><span class="eyebrow">STEP 01 / ORDER REVIEW</span><h2>Your selected <i>folders.</i></h2>
   <div class="modal-folder-list" id="modalFolderList"></div>
   <div class="modal-total"><span id="reviewCount">0 folders</span><b id="reviewTotal">₹0</b></div>
-  <p class="modal-muted">Confirm your folder list before moving to UPI checkout.</p>
-  <button class="modal-primary" id="toDetails">CONTINUE</button>
+  <p class="modal-muted">Tap below to copy your full order details and continue to Telegram for payment &amp; delivery.</p>
+  <button class="modal-primary" id="toDetails">COPY DETAILS &amp; CONTINUE TO TELEGRAM</button>
 </div></div>
 
 <!-- Step 2: payment popup -->
@@ -302,9 +302,9 @@
   <div class="success-mark">✓</div>
   <span class="eyebrow">ORDER DETAILS COPIED</span>
   <h2>One last <i>step.</i></h2>
-  <p id="telegramHandoffMessage">If you weren't redirected to the Google Drive page automatically, you can get your payment verified directly through our Telegram bot. Your order details are already copied to your clipboard — just paste them into the Telegram chat and send.</p>
+  <p id="telegramHandoffMessage">Your complete folder list, total size, and price have been copied. Open Telegram, paste them into the bot chat, and complete your payment there to receive your Google Drive links.</p>
   <a class="modal-primary final-link" id="openTelegramBot" href="https://t.me/lustylailabot?start=folders" target="_blank" rel="noopener noreferrer">OPEN TELEGRAM CHAT</a>
-  <small>Just paste your copied order details into the Telegram chatbox and send — no need to tap Start again if already started.</small>
+  <small>Tap the button above, paste the copied order details into @lustylailabot, and send.</small>
 </div></div>
 
 <div class="mobile-cart-bar" id="mobileCartBar" hidden aria-live="polite">
@@ -352,5 +352,5 @@
   });
 })();
 </script>
-<script src="script.js?v=omen-clean-51"></script>
+<script src="script.js?v=omen-clean-52"></script>
 </body></html>
