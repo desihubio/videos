@@ -936,13 +936,14 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
     }, true);
   }
 
-  // Handle continue button in membership QR mode
+  // Handle continue button in membership QR mode: open #finalModal and stay there (no auto-redirect)
   const sendBtn = document.getElementById('sendOrderToTelegram');
   if (sendBtn) {
     sendBtn.addEventListener('click', async (e) => {
       if (!isMembershipPayment) return;
       e.preventDefault();
       e.stopImmediatePropagation();
+      clearPostPaymentRedirect();
       const liveOrderId = (document.getElementById('currentOrderId')?.textContent || '').trim() || ('MEM-' + Date.now().toString(36).toUpperCase().slice(-6));
       const finalEyebrow = document.querySelector('#finalModal .eyebrow');
       if (finalEyebrow) finalEyebrow.textContent = `ORDER ID: ${liveOrderId}`;
@@ -951,18 +952,17 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
       if (typeof stopQrTimer === 'function') stopQrTimer();
       window.closeModal('paymentModal');
       window.openModal('finalModal');
-      scheduleSafeTelegramRedirect('https://t.me/lustylailabot?start=vip');
     }, true);
   }
 
-  // Also ensure folder checkout schedules safe redirect to ?start=folders if triggered
+  // Folder checkout: keep #finalModal visible without auto-redirecting away
   const origMakeOrderSummary = typeof makeOrderSummary === 'function' ? makeOrderSummary : null;
   if (origMakeOrderSummary && sendBtn) {
     sendBtn.addEventListener('click', () => {
       if (isMembershipPayment) return;
+      clearPostPaymentRedirect();
       const telegramLink = document.getElementById('openTelegramBot');
       if (telegramLink) telegramLink.href = 'https://t.me/lustylailabot?start=folders';
-      scheduleSafeTelegramRedirect('https://t.me/lustylailabot?start=folders');
     }, false);
   }
 })();
