@@ -6,7 +6,7 @@
 <title>Lusty Laila | Exclusive Folder Checkout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=omen-clean-50">
+<link rel="stylesheet" href="style.css?v=omen-clean-51">
 </head>
 <body>
 <!-- Mandatory age gate: visitors must confirm before viewing the collection -->
@@ -335,22 +335,6 @@
 </div>
 <script>
 (function(){
-  try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}
-  function resetTop(){
-    try{
-      var prev = document.documentElement.style.scrollBehavior;
-      document.documentElement.style.scrollBehavior = 'auto';
-      window.scrollTo({top: 0, left: 0, behavior: 'auto'});
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-      document.documentElement.style.scrollBehavior = prev;
-    }catch(e){}
-  }
-  resetTop();
-  window.addEventListener('beforeunload', resetTop);
-  window.addEventListener('pageshow', function(){ resetTop(); setTimeout(resetTop, 40); });
-  window.addEventListener('DOMContentLoaded', resetTop);
-  window.addEventListener('load', function(){ resetTop(); setTimeout(resetTop, 80); setTimeout(resetTop, 250); });
   var gate=document.getElementById('ageGate');
   var btn=document.getElementById('confirmAdult');
   var leave=document.getElementById('leaveSite');
@@ -359,7 +343,6 @@
     if(gate){gate.hidden=true;gate.style.display='none';gate.setAttribute('aria-hidden','true');}
     document.body.classList.remove('age-locked');
     document.body.style.overflow='';
-    resetTop();
   }
   try{if(sessionStorage.getItem('studyMaterialAdultConfirmed')==='yes')hideGate();}catch(e){}
   if(btn)btn.addEventListener('click',function(e){e.preventDefault();hideGate();});
@@ -369,5 +352,5 @@
   });
 })();
 </script>
-<script src="script.js?v=omen-clean-50"></script>
+<script src="script.js?v=omen-clean-51"></script>
 </body></html>
