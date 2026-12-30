@@ -777,7 +777,8 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
     'reviewModal',
     'paymentModal',
     'finalModal',
-    'supportModal'
+    'supportModal',
+    'singleGuideModal'
   ];
 
   const origOpenModal = typeof openModal === 'function' ? openModal : null;
@@ -815,6 +816,12 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
     try { closeModal = wrappedCloseModal; } catch (_) {}
   }
 
+  try {
+    if (!history.state || !history.state.siteRoot) {
+      history.replaceState({ siteRoot: true }, '', window.location.href);
+    }
+  } catch (_) {}
+
   // Also hook demoCategoryModal & videoModal open/close via MutationObserver so back button closes them too
   const demoCatEl = document.getElementById('demoCategoryModal');
   const vidModEl = document.getElementById('videoModal');
@@ -840,6 +847,21 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
         document.getElementById('videoModalClose')?.click();
       } else if (openId === 'demoCategoryModal') {
         document.getElementById('demoCategoryClose')?.click();
+      } else if (openId === 'singleGuideModal') {
+        const gModal = document.getElementById('singleGuideModal');
+        const gVideo = document.getElementById('singleGuideVideo');
+        if (gVideo) {
+          gVideo.pause();
+          gVideo.removeAttribute('src');
+          gVideo.load();
+        }
+        if (gModal) {
+          gModal.classList.remove('open');
+          gModal.setAttribute('aria-hidden', 'true');
+        }
+        if (!document.querySelector('.modal.open, .demo-category-modal.open, .video-modal.open')) {
+          document.body.style.overflow = '';
+        }
       } else {
         window.closeModal(openId);
       }
