@@ -186,6 +186,7 @@ function totalSizeLabel() {
 
 function render() {
   const q = ($('search')?.value || '').trim().toLowerCase();
+  const prevScrollTop = grid ? grid.scrollTop : 0;
   grid.innerHTML = '';
   folders.forEach((folder, index) => {
     const i = index + 1;
@@ -220,6 +221,9 @@ function render() {
     });
     grid.appendChild(b);
   });
+  if (grid && prevScrollTop > 0) {
+    grid.scrollTop = prevScrollTop;
+  }
 
   const n = selected.size;
   const p = amount(n);
@@ -1040,4 +1044,45 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
       document.body.style.overflow = '';
     });
   }
+})();
+
+
+(() => {
+  const modal = document.getElementById('singleGuideModal');
+  const titleEl = document.getElementById('singleGuideTitle');
+  const videoEl = document.getElementById('singleGuideVideo');
+  if (!modal || !titleEl || !videoEl) return;
+
+  function openSingleGuide(src, title) {
+    titleEl.textContent = title || 'VIDEO GUIDE';
+    videoEl.pause();
+    videoEl.src = src;
+    videoEl.load();
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    try { history.pushState({ modalId: 'singleGuideModal' }, '', window.location.href); } catch (_) {}
+    const playAttempt = videoEl.play();
+    if (playAttempt && playAttempt.catch) playAttempt.catch(() => {});
+  }
+
+  function stopSingleGuide() {
+    videoEl.pause();
+    videoEl.removeAttribute('src');
+    videoEl.load();
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest('[data-guide-video]');
+    if (!btn) return;
+    e.preventDefault();
+    openSingleGuide(btn.dataset.guideVideo, btn.dataset.guideTitle);
+  });
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) stopSingleGuide();
+  });
+  modal.querySelectorAll('[data-close="singleGuideModal"]').forEach(btn => {
+    btn.addEventListener('click', stopSingleGuide);
+  });
 })();
