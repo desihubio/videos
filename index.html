@@ -6,7 +6,7 @@
 <title>Lusty Laila | Exclusive Folder Checkout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=omen-clean-58">
+<link rel="stylesheet" href="style.css?v=omen-clean-59">
 </head>
 <body>
 <!-- Mandatory age gate: visitors must confirm before viewing the collection -->
@@ -157,18 +157,32 @@
 </div></div>
 
 <!-- Folder Image Preview Modal (CATEGORY/catN.png) -->
-<div class="modal" id="folderPreviewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="folderPreviewTitle">
-  <div class="modal-card folder-preview-card">
-    <button class="modal-close" data-close="folderPreviewModal" aria-label="Close folder preview">×</button>
-    <span class="eyebrow" id="folderPreviewMeta">FOLDER 01 / 90</span>
-    <h2 id="folderPreviewTitle">GTA 01</h2>
-    <div class="folder-preview-stage">
+<div class="modal fp-fullscreen-modal" id="folderPreviewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="folderPreviewTitle">
+  <div class="modal-card folder-preview-card fp-fullscreen-card">
+    <div class="fp-header">
+      <div class="fp-head-text">
+        <span class="eyebrow" id="folderPreviewMeta">FOLDER 01 / 90 · 100 Videos</span>
+        <h2 id="folderPreviewTitle">GTA 01</h2>
+      </div>
+      <button class="modal-close fp-close-btn" id="fpBackToListBtn" data-close="folderPreviewModal" aria-label="Close preview and return to folder list">×</button>
+    </div>
+    <div class="folder-preview-stage fp-full-stage">
       <img id="folderPreviewImg" src="" alt="Folder preview" />
     </div>
-    <div class="folder-preview-nav">
-      <button type="button" class="fp-nav-btn" id="fpPrevBtn">‹ PREVIOUS</button>
-      <button type="button" class="fp-select-btn" id="fpSelectBtn">SELECT</button>
-      <button type="button" class="fp-nav-btn" id="fpNextBtn">NEXT ›</button>
+    <div class="fp-bottom-dock">
+      <div class="folder-preview-nav">
+        <button type="button" class="fp-nav-btn" id="fpPrevBtn">‹ PREVIOUS</button>
+        <button type="button" class="fp-select-btn" id="fpSelectBtn">SELECT</button>
+        <button type="button" class="fp-nav-btn" id="fpNextBtn">NEXT ›</button>
+      </div>
+      <div class="fp-mini-cart" id="fpMiniCart" aria-live="polite">
+        <div class="fp-mini-cart-stats">
+          <span><small>FOLDERS</small><b id="fpCartCount">0</b></span>
+          <span><small>VIDEOS</small><b id="fpCartVideos">0 Videos</b></span>
+          <span class="accent"><small>TOTAL</small><b id="fpCartAmount">₹0</b></span>
+        </div>
+        <div class="fp-mini-cart-names" id="fpCartNames">No folders selected yet.</div>
+      </div>
     </div>
   </div>
 </div>
@@ -306,5 +320,5 @@
   });
 })();
 </script>
-<script src="script.js?v=omen-clean-58"></script>
+<script src="script.js?v=omen-clean-59"></script>
 </body></html>

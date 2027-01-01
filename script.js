@@ -1033,9 +1033,30 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
   const prevBtn = document.getElementById('fpPrevBtn');
   const nextBtn = document.getElementById('fpNextBtn');
   const selectBtn = document.getElementById('fpSelectBtn');
+  const cartCountEl = document.getElementById('fpCartCount');
+  const cartVideosEl = document.getElementById('fpCartVideos');
+  const cartAmountEl = document.getElementById('fpCartAmount');
+  const cartNamesEl = document.getElementById('fpCartNames');
+  const backBtn = document.getElementById('fpBackToListBtn');
   if (!modal || !titleEl || !imgEl) return;
 
   let currentIdx = 1;
+  let cameFromPicker = false;
+
+  function syncMiniCart() {
+    const list = sorted();
+    const n = list.length;
+    const p = amount(n);
+    const sz = totalSizeLabel();
+    if (cartCountEl) cartCountEl.textContent = String(n);
+    if (cartVideosEl) cartVideosEl.textContent = sz;
+    if (cartAmountEl) cartAmountEl.textContent = p === null ? '₹0' : `₹${p}`;
+    if (cartNamesEl) {
+      cartNamesEl.textContent = n === 0
+        ? 'No folders selected yet.'
+        : list.map(i => folders[i - 1].name).join(', ');
+    }
+  }
 
   function syncSelectBtn() {
     if (!selectBtn) return;
@@ -1052,9 +1073,16 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
     if (metaEl) metaEl.textContent = `FOLDER ${String(currentIdx).padStart(2, '0')} / ${total} · ${folder ? folder.size : ''}`;
     imgEl.src = `CATEGORY/cat${currentIdx}.png`;
     syncSelectBtn();
+    syncMiniCart();
   }
 
   window.openFolderPreview = function(idx) {
+    const picker = document.getElementById('folderPickerModal');
+    cameFromPicker = !!(picker && picker.classList.contains('open'));
+    if (picker && picker.classList.contains('open')) {
+      picker.classList.remove('open');
+      picker.setAttribute('aria-hidden', 'true');
+    }
     showFolderPreview(idx);
     if (typeof window.openModal === 'function') window.openModal('folderPreviewModal');
     else {
@@ -1063,6 +1091,28 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
       document.body.style.overflow = 'hidden';
     }
   };
+
+  function returnToPickerIfNeeded() {
+    if (!cameFromPicker) return;
+    cameFromPicker = false;
+    const picker = document.getElementById('folderPickerModal');
+    if (picker) {
+      picker.classList.add('open');
+      picker.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  if (backBtn) {
+    backBtn.addEventListener('click', () => {
+      setTimeout(returnToPickerIfNeeded, 20);
+    });
+  }
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      setTimeout(returnToPickerIfNeeded, 20);
+    }
+  });
 
   if (prevBtn) prevBtn.addEventListener('click', () => showFolderPreview(currentIdx - 1));
   if (nextBtn) nextBtn.addEventListener('click', () => showFolderPreview(currentIdx + 1));
@@ -1081,6 +1131,7 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
       }
       if (typeof updateSelectionUI === 'function') updateSelectionUI();
       syncSelectBtn();
+      syncMiniCart();
     });
   }
 })();
