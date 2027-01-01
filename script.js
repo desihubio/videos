@@ -1229,15 +1229,20 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
     const hide = () => parent.classList.remove('is-buffering');
 
     if (el.tagName === 'IMG') {
-      if (!el.complete || !el.naturalWidth) show();
+      if (el.complete && el.naturalWidth > 0) hide();
+      else if (el.getAttribute('src')) show();
       el.addEventListener('load', hide);
       el.addEventListener('error', hide);
     } else if (el.tagName === 'VIDEO') {
+      if (el.readyState >= 2) hide();
       el.addEventListener('waiting', show);
       el.addEventListener('seeking', show);
-      el.addEventListener('loadstart', show);
+      el.addEventListener('loadeddata', hide);
       el.addEventListener('canplay', hide);
+      el.addEventListener('canplaythrough', hide);
       el.addEventListener('playing', hide);
+      el.addEventListener('pause', hide);
+      el.addEventListener('ended', hide);
       el.addEventListener('error', hide);
     }
   }
@@ -1247,7 +1252,9 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
   const fpImg = document.getElementById('folderPreviewImg');
   if (fpImg && fpImg.parentElement) {
     const obs = new MutationObserver(() => {
-      if (fpImg.getAttribute('src')) {
+      if (fpImg.complete && fpImg.naturalWidth > 0) {
+        fpImg.parentElement.classList.remove('is-buffering');
+      } else if (fpImg.getAttribute('src')) {
         fpImg.parentElement.classList.add('is-buffering');
       }
     });
