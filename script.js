@@ -1264,24 +1264,47 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
 (() => {
   const navLinks = Array.from(document.querySelectorAll('#nav a.nav-pill:not(.nav-help-pill)'));
   if (!navLinks.length) return;
+  let lockedHash = '';
+  let lockTimer = null;
+
   function setCurrent(hash) {
     navLinks.forEach(a => a.classList.toggle('current', a.getAttribute('href') === hash));
   }
+
   navLinks.forEach(a => {
     a.addEventListener('click', () => {
       const h = a.getAttribute('href');
-      if (h) setCurrent(h);
+      if (!h) return;
+      lockedHash = h;
+      setCurrent(h);
+      if (lockTimer) clearTimeout(lockTimer);
+      lockTimer = setTimeout(() => { lockedHash = ''; }, 950);
     });
   });
-  const sections = ['#home', '#membership', '#catalog']
-    .map(id => document.querySelector(id))
-    .filter(Boolean);
-  if ('IntersectionObserver' in window && sections.length) {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) setCurrent('#' + entry.target.id);
-      });
-    }, { rootMargin: '-35% 0px -50% 0px' });
-    sections.forEach(s => io.observe(s));
+
+  const sections = [
+    { hash: '#home', el: document.querySelector('#home') },
+    { hash: '#membership', el: document.querySelector('#membership') },
+    { hash: '#catalog', el: document.querySelector('#catalog') }
+  ].filter(item => item.el);
+
+  function syncByScroll() {
+    if (lockedHash) return;
+    const marker = window.scrollY + Math.min(180, window.innerHeight * 0.25);
+    let current = '#home';
+    for (const s of sections) {
+      if (s.el.offsetTop <= marker) current = s.hash;
+    }
+    setCurrent(current);
   }
+
+  window.addEventListener('scroll', syncByScroll, { passive: true });
+  window.addEventListener('hashchange', () => {
+    if (location.hash && navLinks.some(a => a.getAttribute('href') === location.hash)) {
+      lockedHash = location.hash;
+      setCurrent(location.hash);
+      if (lockTimer) clearTimeout(lockTimer);
+      lockTimer = setTimeout(() => { lockedHash = ''; }, 600);
+    }
+  });
 })();

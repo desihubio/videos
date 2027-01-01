@@ -2727,3 +2727,13 @@ button, a, .folder, .folder-preview-chip, .guide-video-btn, .membership-join-but
     letter-spacing:.4px !important;
   }
 }
+
+
+/* v68: Fix stuck nav active box during smooth-scroll & tap */
+.header nav.nav-boxed a.nav-pill{
+  transition:none !important;
+}
+.header nav.nav-boxed a.nav-pill:focus,
+.header nav.nav-boxed a.nav-pill:active{
+  outline:none !important;
+}
