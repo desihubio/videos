@@ -262,13 +262,13 @@ function updateSelectionUI() {
   if ($('pickerFoldersCount')) $('pickerFoldersCount').textContent = String(n);
   if ($('pickerSizeTotal')) $('pickerSizeTotal').textContent = sz;
   if ($('pickerPriceTotal')) $('pickerPriceTotal').textContent = p === null ? '₹0' : `₹${p}`;
-  $('remainingText').textContent = left
+  if ($('remainingText')) $('remainingText').textContent = left
     ? 'Choose at least 1 folder to continue'
     : n === folders.length
       ? 'All folders selected'
       : 'Selection updated';
-  $('progressPercent').textContent = `${Math.min(100, Math.round((n / folders.length) * 100))}%`;
-  $('progressBar').style.width = `${Math.min(100, Math.round((n / folders.length) * 100))}%`;
+  if ($('progressPercent')) $('progressPercent').textContent = `${Math.min(100, Math.round((n / folders.length) * 100))}%`;
+  if ($('progressBar')) $('progressBar').style.width = `${Math.min(100, Math.round((n / folders.length) * 100))}%`;
   if ($('selectedSize')) $('selectedSize').textContent = sz;
   $('estimatedTotal').textContent = p === null ? '—' : `₹${p}`;
   const mBar = $('mobileCartBar');
@@ -510,7 +510,7 @@ function makeOrderSummary() {
     ...items,
     '',
     `📦 Total Quantity: ${n} folder${n === 1 ? '' : 's'}`,
-    `💾 Total Size: ${totalSizeLabel()}`,
+    `🎬 Total Videos: ${totalSizeLabel()}`,
     `💰 Total Price: ₹${p}`,
     '━━━━━━━━━━━━━━━━━━━━━━'
   ].join('\n');
@@ -1258,4 +1258,30 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
     vid.addEventListener('ended', hide);
     vid.addEventListener('error', hide);
   });
+})();
+
+
+(() => {
+  const navLinks = Array.from(document.querySelectorAll('#nav a.nav-pill:not(.nav-help-pill)'));
+  if (!navLinks.length) return;
+  function setCurrent(hash) {
+    navLinks.forEach(a => a.classList.toggle('current', a.getAttribute('href') === hash));
+  }
+  navLinks.forEach(a => {
+    a.addEventListener('click', () => {
+      const h = a.getAttribute('href');
+      if (h) setCurrent(h);
+    });
+  });
+  const sections = ['#home', '#membership', '#catalog']
+    .map(id => document.querySelector(id))
+    .filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) setCurrent('#' + entry.target.id);
+      });
+    }, { rootMargin: '-35% 0px -50% 0px' });
+    sections.forEach(s => io.observe(s));
+  }
 })();
