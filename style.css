@@ -2321,3 +2321,42 @@ img, video {
   .private-stuff-card{padding:22px 18px;}
   .private-stuff-actions{width:100%;min-width:0;}
 }
+
+
+/* v61: Full-height mobile video guide, instant non-laggy preview, direct DONE -> #catalog */
+.support-modal-card{
+  width:min(100%,680px) !important;
+  max-height:94dvh !important;
+}
+.support-help-video{
+  width:100% !important;
+  height:auto !important;
+  max-height:72dvh !important;
+  aspect-ratio:auto !important;
+  object-fit:contain !important;
+}
+@media(max-width:650px){
+  .support-modal-card{
+    width:100% !important;
+    max-height:95dvh !important;
+    padding:20px 12px !important;
+  }
+  .support-help-video{
+    max-height:66dvh !important;
+  }
+  .folder-preview-stage.fp-auto-stage{
+    width:100% !important;
+    max-height:46dvh !important;
+    min-height:140px !important;
+  }
+  .folder-preview-stage.fp-auto-stage img{
+    width:100% !important;
+    height:auto !important;
+    max-height:44dvh !important;
+    object-fit:contain !important;
+    transition:none !important;
+  }
+}
+.folder-preview-stage.fp-auto-stage img{
+  transition:none !important;
+}
