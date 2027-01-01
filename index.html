@@ -6,7 +6,7 @@
 <title>Lusty Laila | Exclusive Folder Checkout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=omen-clean-63">
+<link rel="stylesheet" href="style.css?v=omen-clean-64">
 </head>
 <body>
 <!-- Mandatory age gate: visitors must confirm before viewing the collection -->
@@ -38,8 +38,8 @@
   <div class="hero-copy">
     <div class="kicker"><span></span> EXCLUSIVE COLLECTION <span></span></div>
     <h1>THE<br>EXCLUSIVE<br><i>COLLECTION.</i></h1>
-    <p class="hero-sub hero-sub-rich">Unlock <span class="hero-sub-accent">exclusive Telegram channel membership</span>, or pick your private video folders from the collection of <strong>130+ GB</strong> now — all in one place.</p>
-    <div class="hero-pills"><span>✦ 130+ GB Collection</span><span>✦ Direct Drive Delivery</span><span>✦ Fast Order Summary</span></div>
+    <p class="hero-sub hero-sub-rich">Unlock <span class="hero-sub-accent">exclusive Telegram channel membership</span>, or pick your private video folders from the collection of <strong>160+ GB</strong> now — all in one place.</p>
+    <div class="hero-pills"><span>✦ 160+ GB Collection</span><span>✦ Direct Drive Delivery</span><span>✦ Fast Order Summary</span></div>
     <a class="primary-link" href="#membership">EXPLORE ACCESS</a>
   </div>
   <div class="hero-art hero-photo" aria-label="Study Material promotional artwork">
@@ -76,45 +76,47 @@
 <section class="catalog-section section-wrap" id="catalog">
   <div class="section-heading">
     <div>
-      <span class="eyebrow">130+ GB · 90 FOLDERS</span>
+      <span class="eyebrow">160+ GB · 105 FOLDERS</span>
       <h2>EXCLUSIVE <i>FOLDERS.</i></h2>
-      <p class="section-intro">Direct Google Drive links after payment verification.</p>
+      <p class="section-intro gdrive-line-highlight">✦ Get direct G-drive links of selected folder</p>
     </div>
     <div class="cart-status" id="cartStatus">YOUR CART <b id="cartCount">0</b></div>
   </div>
-  <div class="catalog-compact-layout opt1-split">
-    <div class="price-card-box opt1-card">
-      <div class="panel-title"><span>FOLDER PRICE LIST</span><span class="live-dot"></span></div>
-      <div class="price-list">
-        <div><span>1 FOLDER</span><b>₹100</b></div>
-        <div><span>5 FOLDERS</span><b>₹300</b></div>
-        <div><span>10 FOLDERS</span><b>₹500</b></div>
-        <div><span>20 FOLDERS</span><b>₹700</b></div>
-        <div><span>COMPLETE 90 FOLDERS</span><b>₹1,000</b></div>
+  <div class="catalog-merged-box">
+    <div class="catalog-merged-grid">
+      <div class="merged-col">
+        <div class="panel-title"><span>FOLDER PRICE LIST</span><span class="live-dot"></span></div>
+        <div class="price-list">
+          <div><span>1 FOLDER</span><b>₹100</b></div>
+          <div><span>5 FOLDERS</span><b>₹300</b></div>
+          <div><span>10 FOLDERS</span><b>₹500</b></div>
+          <div><span>20 FOLDERS</span><b>₹700</b></div>
+          <div><span>COMPLETE 105 FOLDERS</span><b>₹1,000</b></div>
+        </div>
+        <div class="opt1-actions">
+          <button class="open-folders-btn" id="openFolderPickerBtn" type="button">OPEN FOLDER LIST</button>
+          <button class="opt1-guide-link" id="openFoldersGuideBtn" type="button" data-guide-video="help2.mp4" data-guide-title="HOW TO PURCHASE EXCLUSIVE FOLDERS">HOW TO GET EXCLUSIVE FOLDERS</button>
+        </div>
       </div>
-      <div class="opt1-actions">
-        <button class="open-folders-btn" id="openFolderPickerBtn" type="button">OPEN FOLDER LIST</button>
-        <button class="opt1-guide-link" id="openFoldersGuideBtn" type="button" data-guide-video="help2.mp4" data-guide-title="HOW TO PURCHASE EXCLUSIVE FOLDERS">HOW TO GET EXCLUSIVE FOLDERS</button>
+      <div class="merged-col merged-divider">
+        <div class="panel-title"><span>YOUR SELECTION</span><span class="live-dot"></span></div>
+        <div class="cart-big opt1-big"><b id="selectedNum">0</b><span>FOLDERS<br>SELECTED</span></div>
+        <div class="cart-progress"><span id="progressBar"></span></div>
+        <div class="progress-copy"><span id="remainingText">Choose at least 1 folder to continue</span><span id="progressPercent">0%</span></div>
+        <div class="opt1-metrics">
+          <div class="opt1-metric"><span>TOTAL SIZE</span><b id="selectedSize">0 GB</b></div>
+          <div class="opt1-metric accent"><span>ESTIMATED TOTAL</span><b id="estimatedTotal">—</b></div>
+        </div>
+        <p class="pricing-note opt1-note" id="pricingNote">Select folders to see your total.</p>
+        <button class="checkout-btn" id="reviewOrder" type="button" disabled>PROCEED TO TELEGRAM ORDER</button>
+        <p class="private-note opt1-private">♥ <b>KEEP IT PERSONAL</b> — Please don't share your purchased folder links with anyone.</p>
       </div>
     </div>
-    <aside class="cart-panel opt1-card">
-      <div class="panel-title"><span>YOUR SELECTION</span><span class="live-dot"></span></div>
-      <div class="cart-big opt1-big"><b id="selectedNum">0</b><span>FOLDERS<br>SELECTED</span></div>
-      <div class="cart-progress"><span id="progressBar"></span></div>
-      <div class="progress-copy"><span id="remainingText">Choose at least 1 folder to continue</span><span id="progressPercent">0%</span></div>
-      <div class="opt1-metrics">
-        <div class="opt1-metric"><span>TOTAL SIZE</span><b id="selectedSize">0 GB</b></div>
-        <div class="opt1-metric accent"><span>ESTIMATED TOTAL</span><b id="estimatedTotal">—</b></div>
-      </div>
-      <p class="pricing-note opt1-note" id="pricingNote">Select folders to see your total.</p>
-      <button class="checkout-btn" id="reviewOrder" type="button" disabled>REVIEW YOUR ORDER</button>
-      <p class="private-note opt1-private">♥ <b>KEEP IT PERSONAL</b> — Please don't share your purchased folder links with anyone.</p>
-    </aside>
   </div>
   <div class="catalog-private-strip" id="private-access">
     <div class="catalog-private-copy">
-      <strong>Want that stuff?</strong>
-      <span>Can't show those previews here. Join our Exclusive Membership channel or contact the Admin directly.</span>
+      <strong>Want Dark videos and stuff??</strong>
+      <span>Join our EXCLUSIVE MEMBERSHIP Channel, watch some previews, and directly CHAT with ADMIN to buy those folders.</span>
     </div>
     <div class="catalog-private-actions">
       <a class="catalog-private-vip" href="https://t.me/lustylailabot?start=vip" target="_blank" rel="noopener noreferrer">JOIN EXCLUSIVE MEMBERSHIP</a>
@@ -168,7 +170,7 @@
   <div class="modal-card folder-preview-card fp-fullscreen-card">
     <div class="fp-header">
       <div class="fp-head-text">
-        <span class="eyebrow" id="folderPreviewMeta">FOLDER 01 / 90</span>
+        <span class="eyebrow" id="folderPreviewMeta">FOLDER 01 / 105</span>
         <h2 class="fp-title-row"><span id="folderPreviewTitle">GTA 01</span> <small class="fp-video-badge" id="folderPreviewVideos">100 Videos</small></h2>
       </div>
       <button class="modal-close fp-close-btn" id="fpBackToListBtn" data-close="folderPreviewModal" aria-label="Close preview and return to folder list">×</button>
@@ -201,11 +203,11 @@
 <div class="modal" id="folderPickerModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="folderPickerTitle">
   <div class="modal-card folder-picker-card">
     <button class="modal-close" data-close="folderPickerModal" aria-label="Close folder selection">×</button>
-    <span class="eyebrow">90 FOLDERS · 130+ GB</span>
+    <span class="eyebrow">105 FOLDERS · 160+ GB</span>
     <h2 id="folderPickerTitle">Select your <i>folders.</i></h2>
     <div class="catalog-toolbar">
       <div class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Find a folder by number or name"></div>
-      <div class="bulk-actions"><button id="selectAll" type="button">SELECT ALL 90</button><button id="clearSelection" type="button">REMOVE ALL</button></div>
+      <div class="bulk-actions"><button id="selectAll" type="button">SELECT ALL 105</button><button id="clearSelection" type="button">REMOVE ALL</button></div>
     </div>
     <div class="folder-grid" id="folderGrid"></div>
     <div class="catalog-foot picker-summary-foot">
@@ -301,7 +303,7 @@
     <strong id="mobileCartCount">0 folders</strong>
     <span id="mobileCartMeta">0 GB · —</span>
   </div>
-  <button type="button" class="mobile-cart-btn" id="mobileReviewBtn">REVIEW</button>
+  <button type="button" class="mobile-cart-btn" id="mobileReviewBtn">Checkout</button>
 </div>
 </div>
 <div class="lightbox" id="lightbox" aria-hidden="true">
@@ -331,5 +333,5 @@
   });
 })();
 </script>
-<script src="script.js?v=omen-clean-63"></script>
+<script src="script.js?v=omen-clean-64"></script>
 </body></html>

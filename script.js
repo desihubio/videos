@@ -93,7 +93,22 @@ const folders = [
   { name: 'GTA 87', size: '100 Videos' },
   { name: 'GTA 88', size: '100 Videos' },
   { name: 'GTA 89', size: '100 Videos' },
-  { name: 'GTA 90', size: '100 Videos' }
+  { name: 'GTA 90', size: '100 Videos' },
+  { name: 'GTA 91', size: '100 Videos' },
+  { name: 'GTA 92', size: '100 Videos' },
+  { name: 'GTA 93', size: '100 Videos' },
+  { name: 'GTA 94', size: '100 Videos' },
+  { name: 'GTA 95', size: '100 Videos' },
+  { name: 'GTA 96', size: '100 Videos' },
+  { name: 'GTA 97', size: '100 Videos' },
+  { name: 'GTA 98', size: '100 Videos' },
+  { name: 'GTA 99', size: '100 Videos' },
+  { name: 'GTA 100', size: '100 Videos' },
+  { name: 'GTA 101', size: '100 Videos' },
+  { name: 'GTA 102', size: '100 Videos' },
+  { name: 'GTA 103', size: '100 Videos' },
+  { name: 'GTA 104', size: '100 Videos' },
+  { name: 'GTA 105', size: '100 Videos' }
 ];
 
 const $ = id => document.getElementById(id);
@@ -275,7 +290,7 @@ function updateSelectionUI() {
             ? '6–10 folders · ₹500'
             : n <= 20
               ? '11–20 folders · ₹700'
-              : '21–90 folders · ₹1,000';
+              : '21–105 folders · ₹1,000';
   $('reviewOrder').disabled = !(n >= 1 && p !== null);
 }
 
@@ -651,7 +666,7 @@ lightbox.addEventListener('touchend', e => {
 // Lightweight mobile + PC interactions (v11)
 (() => {
   const targets = document.querySelectorAll(
-    '.membership-feature, .catalog-section .section-heading, .price-card-box, .cart-panel, .catalog-private-strip, .sales-section .section-heading, .sales-grid a, footer'
+    '.membership-feature, .catalog-section .section-heading, .catalog-merged-box, .catalog-private-strip, .sales-section .section-heading, .sales-grid a, footer'
   );
   targets.forEach(el => el.classList.add('reveal'));
   if ('IntersectionObserver' in window) {
@@ -1195,4 +1210,47 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
     const target = document.getElementById('catalog');
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+})();
+
+
+(() => {
+  function attachBuffering(el) {
+    if (!el || el.dataset.bufBound) return;
+    el.dataset.bufBound = '1';
+    const parent = el.parentElement;
+    if (!parent) return;
+    parent.classList.add('media-buf-wrap');
+    const spinner = document.createElement('span');
+    spinner.className = 'media-spinner';
+    spinner.setAttribute('aria-hidden', 'true');
+    parent.appendChild(spinner);
+
+    const show = () => parent.classList.add('is-buffering');
+    const hide = () => parent.classList.remove('is-buffering');
+
+    if (el.tagName === 'IMG') {
+      if (!el.complete || !el.naturalWidth) show();
+      el.addEventListener('load', hide);
+      el.addEventListener('error', hide);
+    } else if (el.tagName === 'VIDEO') {
+      el.addEventListener('waiting', show);
+      el.addEventListener('seeking', show);
+      el.addEventListener('loadstart', show);
+      el.addEventListener('canplay', hide);
+      el.addEventListener('playing', hide);
+      el.addEventListener('error', hide);
+    }
+  }
+
+  document.querySelectorAll('.gallery-open img, .gallery-open video, #folderPreviewImg, #singleGuideVideo, #supportHelpVideo, #supportHelpVideo2').forEach(attachBuffering);
+
+  const fpImg = document.getElementById('folderPreviewImg');
+  if (fpImg && fpImg.parentElement) {
+    const obs = new MutationObserver(() => {
+      if (fpImg.getAttribute('src')) {
+        fpImg.parentElement.classList.add('is-buffering');
+      }
+    });
+    obs.observe(fpImg, { attributes: true, attributeFilter: ['src'] });
+  }
 })();

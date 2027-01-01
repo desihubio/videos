@@ -2447,3 +2447,82 @@ img, video {
   transform:translateY(0);
   will-change:auto;
 }
+
+
+/* v64: Merged price+cart card, highlighted G-drive line, natural video aspect ratio, lightweight buffering spinner */
+.gdrive-line-highlight{
+  display:inline-flex !important;
+  align-items:center;
+  gap:8px;
+  margin-top:10px !important;
+  padding:7px 14px;
+  border-radius:999px;
+  border:1px solid #ff5278;
+  background:rgba(255,23,72,.16);
+  color:#ffe6ec !important;
+  font-size:12.5px !important;
+  font-weight:800 !important;
+  letter-spacing:.3px;
+}
+.catalog-merged-box{
+  border:1px solid #8d2548;
+  border-radius:16px;
+  background:linear-gradient(145deg,#1d0a15,#0d080c);
+  box-shadow:0 0 28px rgba(255,23,72,.22);
+  padding:24px;
+}
+.catalog-merged-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:28px;
+  align-items:stretch;
+}
+.merged-col{
+  display:flex;
+  flex-direction:column;
+}
+.merged-divider{
+  padding-left:28px;
+  border-left:1px solid rgba(255,82,120,.28);
+}
+@media(max-width:860px){
+  .catalog-merged-grid{grid-template-columns:1fr;gap:22px;}
+  .merged-divider{padding-left:0;border-left:0;padding-top:20px;border-top:1px solid rgba(255,82,120,.28);}
+}
+.single-guide-card{
+  width:min(100%,520px) !important;
+}
+.single-guide-card .support-help-video,
+#supportModal .support-help-video{
+  width:100% !important;
+  height:auto !important;
+  max-height:76dvh !important;
+  aspect-ratio:auto !important;
+  object-fit:contain !important;
+  background:transparent !important;
+  border-radius:10px !important;
+}
+.media-buf-wrap{
+  position:relative;
+}
+.media-spinner{
+  display:none;
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:28px;
+  height:28px;
+  margin:-14px 0 0 -14px;
+  border-radius:50%;
+  border:3px solid rgba(255,255,255,.2);
+  border-top-color:#ff315e;
+  animation:spinLite .7s linear infinite;
+  pointer-events:none;
+  z-index:4;
+}
+.media-buf-wrap.is-buffering .media-spinner{
+  display:block;
+}
+@keyframes spinLite{
+  to{transform:rotate(360deg);}
+}
