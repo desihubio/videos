@@ -651,7 +651,7 @@ lightbox.addEventListener('touchend', e => {
 // Lightweight mobile + PC interactions (v11)
 (() => {
   const targets = document.querySelectorAll(
-    '.membership-feature, .catalog-section .section-heading, .catalog-main, .cart-panel, .preview, .bot-support-cta, .sales-grid a'
+    '.membership-feature, .catalog-section .section-heading, .price-card-box, .cart-panel, .catalog-private-strip, .sales-section .section-heading, .sales-grid a, footer'
   );
   targets.forEach(el => el.classList.add('reveal'));
   if ('IntersectionObserver' in window) {

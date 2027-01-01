@@ -2433,3 +2433,17 @@ img, video {
   .catalog-private-actions{width:100%;}
   .catalog-private-vip,.catalog-private-admin{flex:1 1 auto;}
 }
+
+
+/* v63: Lightweight GPU-friendly scroll reveal & clean single-button private strip */
+.reveal{
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity .42s ease-out, transform .42s ease-out;
+  will-change:opacity, transform;
+}
+.reveal.in-view{
+  opacity:1;
+  transform:translateY(0);
+  will-change:auto;
+}
