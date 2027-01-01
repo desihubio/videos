@@ -2149,3 +2149,175 @@ img, video {
   border-top:1px solid rgba(255,82,120,.2);
   padding-top:5px;
 }
+
+
+/* v60: Inline 100 Videos, aspect-ratio-fit preview, no PC crop, Done btn, Private Access section */
+.folder-meta.folder-meta-inline{
+  flex-direction:row !important;
+  align-items:center !important;
+  gap:8px !important;
+  flex-wrap:wrap !important;
+}
+.folder-inline-videos{
+  padding:2px 7px;
+  border-radius:999px;
+  background:rgba(255,23,72,.14);
+  border:1px solid rgba(255,156,175,.32);
+  color:#ffd6e0 !important;
+  font-size:9.5px !important;
+  font-weight:700 !important;
+  line-height:1.2;
+}
+.fp-title-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:2px 0 0 !important;
+  font-size:clamp(20px,3vw,28px) !important;
+  line-height:1.15 !important;
+}
+.fp-video-badge{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 9px;
+  border-radius:999px;
+  background:rgba(255,23,72,.18);
+  border:1px solid rgba(255,156,175,.5);
+  color:#ffd6e0;
+  font:800 11px/1.2 "DM Sans",sans-serif;
+  letter-spacing:.4px;
+}
+.fp-fullscreen-card{
+  justify-content:space-between !important;
+}
+.folder-preview-stage.fp-auto-stage{
+  flex:0 1 auto !important;
+  width:100% !important;
+  min-height:160px !important;
+  max-height:calc(100dvh - 235px) !important;
+  margin:auto 0 !important;
+  padding:8px !important;
+  border-radius:12px !important;
+  border:1px solid #5c1a31 !important;
+  background:#050306 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow:hidden !important;
+  position:relative !important;
+}
+.folder-preview-stage.fp-auto-stage img{
+  display:block !important;
+  width:auto !important;
+  height:auto !important;
+  max-width:100% !important;
+  max-height:calc(100dvh - 255px) !important;
+  object-fit:contain !important;
+  border-radius:8px !important;
+  transition:opacity .12s ease !important;
+}
+.fp-loading-pill{
+  position:absolute;
+  padding:6px 12px;
+  border-radius:999px;
+  background:rgba(24,8,18,.9);
+  border:1px solid #6b1d38;
+  color:#ffd6e0;
+  font-size:11px;
+  font-weight:700;
+}
+.fp-loading-pill[hidden]{display:none !important;}
+.fp-mini-cart-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.fp-mini-cart-top .fp-mini-cart-stats{
+  flex:1 1 auto;
+}
+.fp-done-btn{
+  flex:0 0 auto;
+  padding:9px 14px;
+  border-radius:8px;
+  border:1px solid #86efac;
+  background:linear-gradient(105deg,#16a34a,#15803d);
+  color:#fff;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.7px;
+  cursor:pointer;
+}
+.fp-done-btn:hover{
+  filter:brightness(1.08);
+}
+
+/* Private Access ("Want that stuff?") callout section */
+.private-stuff-section{
+  padding-top:34px;
+  padding-bottom:34px;
+}
+.private-stuff-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  flex-wrap:wrap;
+  padding:28px 30px;
+  border-radius:16px;
+  border:1px solid #ff4268;
+  border-left:5px solid #ff1748;
+  background:radial-gradient(circle at 90% 15%,rgba(255,23,72,.18),transparent 42%),linear-gradient(135deg,#210b17,#0d060b);
+}
+.private-stuff-copy{
+  max-width:620px;
+}
+.private-stuff-copy h2{
+  margin:8px 0 10px;
+  font:700 clamp(26px,3.6vw,38px)/1.08 Oswald,sans-serif;
+  color:#fff;
+}
+.private-stuff-copy h2 i{
+  font-family:"Playfair Display",serif;
+  color:#ff4268;
+}
+.private-stuff-copy p{
+  margin:0;
+  font-size:13.5px;
+  line-height:1.65;
+  color:#e2ccd4;
+}
+.private-stuff-actions{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-width:240px;
+}
+.private-stuff-btn{
+  width:100% !important;
+  justify-content:center !important;
+  margin-top:0 !important;
+}
+.private-stuff-admin-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 18px;
+  border-radius:6px;
+  border:1px solid #8d2548;
+  background:rgba(255,23,72,.08);
+  color:#ffd6e0;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1px;
+  text-decoration:none;
+}
+.private-stuff-admin-btn:hover{
+  background:rgba(255,23,72,.18);
+  border-color:#ff5278;
+}
+@media(max-width:680px){
+  .private-stuff-card{padding:22px 18px;}
+  .private-stuff-actions{width:100%;min-width:0;}
+}

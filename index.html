@@ -6,7 +6,7 @@
 <title>Lusty Laila | Exclusive Folder Checkout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=omen-clean-59">
+<link rel="stylesheet" href="style.css?v=omen-clean-60">
 </head>
 <body>
 <!-- Mandatory age gate: visitors must confirm before viewing the collection -->
@@ -113,7 +113,19 @@
   </div>
 </section>
 
-
+<section class="section-wrap private-stuff-section" id="private-access">
+  <div class="private-stuff-card">
+    <div class="private-stuff-copy">
+      <span class="eyebrow">✦ PRIVATE ACCESS · ADMIN DIRECT</span>
+      <h2>Want that <i>stuff?</i></h2>
+      <p>Can't show those previews here. Join our Exclusive Membership channel or contact the Admin directly for private access and details.</p>
+    </div>
+    <div class="private-stuff-actions">
+      <a class="modal-primary private-stuff-btn" href="https://t.me/lustylailabot?start=vip" target="_blank" rel="noopener noreferrer">JOIN EXCLUSIVE MEMBERSHIP</a>
+      <a class="private-stuff-admin-btn" href="https://t.me/lustylailabot" target="_blank" rel="noopener noreferrer">CONTACT ADMIN</a>
+    </div>
+  </div>
+</section>
 
 <section class="sales-section section-wrap" id="recent">
   <div class="section-heading"><div><span class="eyebrow">THE LATEST UPDATES</span><h2>Recent <i>memberships &amp; folders purchased.</i></h2></div><span class="heading-note">MEMBER ORDER PROOFS</span></div>
@@ -161,13 +173,14 @@
   <div class="modal-card folder-preview-card fp-fullscreen-card">
     <div class="fp-header">
       <div class="fp-head-text">
-        <span class="eyebrow" id="folderPreviewMeta">FOLDER 01 / 90 · 100 Videos</span>
-        <h2 id="folderPreviewTitle">GTA 01</h2>
+        <span class="eyebrow" id="folderPreviewMeta">FOLDER 01 / 90</span>
+        <h2 class="fp-title-row"><span id="folderPreviewTitle">GTA 01</span> <small class="fp-video-badge" id="folderPreviewVideos">100 Videos</small></h2>
       </div>
       <button class="modal-close fp-close-btn" id="fpBackToListBtn" data-close="folderPreviewModal" aria-label="Close preview and return to folder list">×</button>
     </div>
-    <div class="folder-preview-stage fp-full-stage">
+    <div class="folder-preview-stage fp-auto-stage" id="folderPreviewStage">
       <img id="folderPreviewImg" src="" alt="Folder preview" />
+      <div class="fp-loading-pill" id="fpLoadingPill" hidden>Loading…</div>
     </div>
     <div class="fp-bottom-dock">
       <div class="folder-preview-nav">
@@ -176,10 +189,13 @@
         <button type="button" class="fp-nav-btn" id="fpNextBtn">NEXT ›</button>
       </div>
       <div class="fp-mini-cart" id="fpMiniCart" aria-live="polite">
-        <div class="fp-mini-cart-stats">
-          <span><small>FOLDERS</small><b id="fpCartCount">0</b></span>
-          <span><small>VIDEOS</small><b id="fpCartVideos">0 Videos</b></span>
-          <span class="accent"><small>TOTAL</small><b id="fpCartAmount">₹0</b></span>
+        <div class="fp-mini-cart-top">
+          <div class="fp-mini-cart-stats">
+            <span><small>FOLDERS</small><b id="fpCartCount">0</b></span>
+            <span><small>VIDEOS</small><b id="fpCartVideos">0 Videos</b></span>
+            <span class="accent"><small>TOTAL</small><b id="fpCartAmount">₹0</b></span>
+          </div>
+          <button type="button" class="fp-done-btn" id="fpDoneBtn">DONE ✓</button>
         </div>
         <div class="fp-mini-cart-names" id="fpCartNames">No folders selected yet.</div>
       </div>
@@ -320,5 +336,5 @@
   });
 })();
 </script>
-<script src="script.js?v=omen-clean-59"></script>
+<script src="script.js?v=omen-clean-60"></script>
 </body></html>

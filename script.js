@@ -190,10 +190,11 @@ function render() {
     topRow.className = 'folder-top';
 
     const textWrap = document.createElement('div');
-    textWrap.className = 'folder-meta';
+    textWrap.className = 'folder-meta folder-meta-inline';
     const name = document.createElement('span');
     name.textContent = title;
     const size = document.createElement('small');
+    size.className = 'folder-inline-videos';
     size.textContent = folder.size;
     textWrap.append(name, size);
 
@@ -1038,10 +1039,21 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
   const cartAmountEl = document.getElementById('fpCartAmount');
   const cartNamesEl = document.getElementById('fpCartNames');
   const backBtn = document.getElementById('fpBackToListBtn');
+  const videosEl = document.getElementById('folderPreviewVideos');
+  const loadingEl = document.getElementById('fpLoadingPill');
+  const doneBtn = document.getElementById('fpDoneBtn');
   if (!modal || !titleEl || !imgEl) return;
 
   let currentIdx = 1;
   let cameFromPicker = false;
+  let loadToken = 0;
+
+  function preloadIdx(idx) {
+    const total = folders.length;
+    const norm = ((idx - 1 + total) % total) + 1;
+    const pre = new Image();
+    pre.src = `CATEGORY/cat${norm}.png`;
+  }
 
   function syncMiniCart() {
     const list = sorted();
@@ -1070,8 +1082,32 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
     currentIdx = ((idx - 1 + total) % total) + 1;
     const folder = folders[currentIdx - 1];
     titleEl.textContent = folder ? folder.name : `Folder ${currentIdx}`;
-    if (metaEl) metaEl.textContent = `FOLDER ${String(currentIdx).padStart(2, '0')} / ${total} · ${folder ? folder.size : ''}`;
-    imgEl.src = `CATEGORY/cat${currentIdx}.png`;
+    if (videosEl) videosEl.textContent = folder ? folder.size : '100 Videos';
+    if (metaEl) metaEl.textContent = `FOLDER ${String(currentIdx).padStart(2, '0')} / ${total}`;
+
+    const myToken = ++loadToken;
+    if (loadingEl) loadingEl.hidden = false;
+    imgEl.style.opacity = '0';
+    const nextSrc = `CATEGORY/cat${currentIdx}.png`;
+    const loader = new Image();
+    loader.onload = () => {
+      if (myToken !== loadToken) return;
+      imgEl.src = nextSrc;
+      imgEl.style.opacity = '1';
+      if (loadingEl) loadingEl.hidden = true;
+    };
+    loader.onerror = () => {
+      if (myToken !== loadToken) return;
+      imgEl.removeAttribute('src');
+      imgEl.style.opacity = '0';
+      if (loadingEl) loadingEl.hidden = true;
+    };
+    loader.src = nextSrc;
+
+    // Preload neighbors for instant Next/Previous switching
+    preloadIdx(currentIdx + 1);
+    preloadIdx(currentIdx - 1);
+
     syncSelectBtn();
     syncMiniCart();
   }
@@ -1114,6 +1150,17 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
     }
   });
 
+  if (doneBtn) {
+    doneBtn.addEventListener('click', () => {
+      if (typeof window.closeModal === 'function') window.closeModal('folderPreviewModal');
+      else {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+      setTimeout(returnToPickerIfNeeded, 20);
+    });
+  }
   if (prevBtn) prevBtn.addEventListener('click', () => showFolderPreview(currentIdx - 1));
   if (nextBtn) nextBtn.addEventListener('click', () => showFolderPreview(currentIdx + 1));
   if (selectBtn) {
