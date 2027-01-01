@@ -1214,11 +1214,34 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
 
 
 (() => {
-  function attachBuffering(el) {
-    if (!el || el.dataset.bufBound) return;
-    el.dataset.bufBound = '1';
-    const parent = el.parentElement;
-    if (!parent) return;
+  const fpImg = document.getElementById('folderPreviewImg');
+  if (fpImg && fpImg.parentElement) {
+    const parent = fpImg.parentElement;
+    parent.classList.add('media-buf-wrap');
+    const spinner = document.createElement('span');
+    spinner.className = 'media-spinner';
+    spinner.setAttribute('aria-hidden', 'true');
+    parent.appendChild(spinner);
+
+    const hide = () => parent.classList.remove('is-buffering');
+    const check = () => {
+      const src = fpImg.getAttribute('src') || '';
+      if (!src) { hide(); return; }
+      if (fpImg.complete && fpImg.naturalWidth > 0) hide();
+      else parent.classList.add('is-buffering');
+    };
+
+    fpImg.addEventListener('load', hide);
+    fpImg.addEventListener('error', hide);
+    const obs = new MutationObserver(check);
+    obs.observe(fpImg, { attributes: true, attributeFilter: ['src'] });
+    check();
+  }
+
+  ['singleGuideVideo', 'supportHelpVideo', 'supportHelpVideo2'].forEach(id => {
+    const vid = document.getElementById(id);
+    if (!vid || !vid.parentElement) return;
+    const parent = vid.parentElement;
     parent.classList.add('media-buf-wrap');
     const spinner = document.createElement('span');
     spinner.className = 'media-spinner';
@@ -1227,37 +1250,12 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
 
     const show = () => parent.classList.add('is-buffering');
     const hide = () => parent.classList.remove('is-buffering');
-
-    if (el.tagName === 'IMG') {
-      if (el.complete && el.naturalWidth > 0) hide();
-      else if (el.getAttribute('src')) show();
-      el.addEventListener('load', hide);
-      el.addEventListener('error', hide);
-    } else if (el.tagName === 'VIDEO') {
-      if (el.readyState >= 2) hide();
-      el.addEventListener('waiting', show);
-      el.addEventListener('seeking', show);
-      el.addEventListener('loadeddata', hide);
-      el.addEventListener('canplay', hide);
-      el.addEventListener('canplaythrough', hide);
-      el.addEventListener('playing', hide);
-      el.addEventListener('pause', hide);
-      el.addEventListener('ended', hide);
-      el.addEventListener('error', hide);
-    }
-  }
-
-  document.querySelectorAll('.gallery-open img, .gallery-open video, #folderPreviewImg, #singleGuideVideo, #supportHelpVideo, #supportHelpVideo2').forEach(attachBuffering);
-
-  const fpImg = document.getElementById('folderPreviewImg');
-  if (fpImg && fpImg.parentElement) {
-    const obs = new MutationObserver(() => {
-      if (fpImg.complete && fpImg.naturalWidth > 0) {
-        fpImg.parentElement.classList.remove('is-buffering');
-      } else if (fpImg.getAttribute('src')) {
-        fpImg.parentElement.classList.add('is-buffering');
-      }
-    });
-    obs.observe(fpImg, { attributes: true, attributeFilter: ['src'] });
-  }
+    vid.addEventListener('waiting', show);
+    vid.addEventListener('playing', hide);
+    vid.addEventListener('canplay', hide);
+    vid.addEventListener('loadeddata', hide);
+    vid.addEventListener('pause', hide);
+    vid.addEventListener('ended', hide);
+    vid.addEventListener('error', hide);
+  });
 })();
