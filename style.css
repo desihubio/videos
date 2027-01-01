@@ -1949,3 +1949,88 @@ img, video {
     padding:11px 6px;
   }
 }
+
+
+/* v58: Premium 90-folder selection interface & Preview chip inside folder button */
+.folder-picker-card{
+  width:min(100%,980px) !important;
+  border-color:#ff315e !important;
+  background:radial-gradient(ellipse at top,#38091e 0%,#12070e 58%,#090509 100%) !important;
+}
+.folder-picker-card .folder-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:12px !important;
+}
+@media(max-width:860px){
+  .folder-picker-card .folder-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+}
+@media(max-width:520px){
+  .folder-picker-card .folder-grid{grid-template-columns:1fr !important;}
+}
+.folder-grid .folder{
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  min-height:76px !important;
+  padding:13px 14px 13px 38px !important;
+  border-radius:11px !important;
+  border:1px solid rgba(255,82,120,.32) !important;
+  background:linear-gradient(150deg,#200b16 0%,#11070e 100%) !important;
+  opacity:1 !important;
+}
+.folder-grid .folder:before{
+  left:13px !important;
+  top:50% !important;
+  transform:translateY(-50%) !important;
+}
+.folder-grid .folder.selected{
+  border-color:#ff2e5c !important;
+  background:linear-gradient(150deg,#6e0d2f 0%,#2b0818 68%,#16060e 100%) !important;
+}
+.folder-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+}
+.folder-meta{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  min-width:0;
+}
+.folder-meta span{
+  font-size:12.5px;
+  font-weight:800;
+  color:#fff;
+  letter-spacing:.3px;
+}
+.folder-meta small{
+  font-size:10.5px !important;
+  color:#e7c2cd !important;
+  opacity:.95 !important;
+  margin-top:0 !important;
+}
+.folder-preview-chip{
+  flex:0 0 auto;
+  padding:6px 10px;
+  border-radius:7px;
+  border:1px solid rgba(255,156,175,.55);
+  background:rgba(255,23,72,.18);
+  color:#fff;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.6px;
+  cursor:pointer;
+}
+.folder-preview-chip:hover{
+  background:linear-gradient(105deg,#ff1748,#a90034);
+  border-color:#ffd0da;
+}
+.folder-grid .folder.selected:after{
+  top:6px;
+  right:10px;
+  font-size:7.5px;
+  padding:1.5px 5px;
+}

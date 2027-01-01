@@ -4,111 +4,96 @@ const selected = new Set();
 
 // Edit each folder's name and size independently below.
 const folders = [
-  { name: 'GTA 01', size: '1.5GB' },
-  { name: 'GTA 02', size: '1.5GB' },
-  { name: 'GTA 03', size: '1.5GB' },
-  { name: 'GTA 04', size: '1.5GB' },
-  { name: 'GTA 05', size: '1.5GB' },
-  { name: 'GTA 06', size: '1.5GB' },
-  { name: 'GTA 07', size: '1.5GB' },
-  { name: 'GTA 08', size: '1.5GB' },
-  { name: 'GTA 09', size: '1.5GB' },
-  { name: 'GTA 10', size: '1.5GB' },
-  { name: 'GTA 11', size: '1.5GB' },
-  { name: 'GTA 12', size: '1.5GB' },
-  { name: 'GTA 13', size: '1.5GB' },
-  { name: 'GTA 14', size: '1.5GB' },
-  { name: 'GTA 15', size: '1.5GB' },
-  { name: 'GTA 16', size: '1.5GB' },
-  { name: 'GTA 17', size: '1.5GB' },
-  { name: 'GTA 18', size: '1.5GB' },
-  { name: 'GTA 19', size: '1.5GB' },
-  { name: 'GTA 20', size: '1.5GB' },
-  { name: 'GTA 21', size: '1.5GB' },
-  { name: 'GTA 22', size: '1.5GB' },
-  { name: 'GTA 23', size: '1.5GB' },
-  { name: 'GTA 24', size: '1.5GB' },
-  { name: 'GTA 25', size: '1.5GB' },
-  { name: 'GTA 26', size: '1.5GB' },
-  { name: 'GTA 27', size: '1.5GB' },
-  { name: 'GTA 28', size: '1.5GB' },
-  { name: 'GTA 29', size: '1.5GB' },
-  { name: 'GTA 30', size: '1.5GB' },
-  { name: 'GTA 31', size: '1.5GB' },
-  { name: 'GTA 32', size: '1.5GB' },
-  { name: 'GTA 33', size: '1.5GB' },
-  { name: 'GTA 34', size: '1.5GB' },
-  { name: 'GTA 35', size: '1.5GB' },
-  { name: 'GTA 36', size: '1.5GB' },
-  { name: 'GTA 37', size: '1.5GB' },
-  { name: 'GTA 38', size: '1.5GB' },
-  { name: 'GTA 39', size: '1.5GB' },
-  { name: 'GTA 40', size: '1.5GB' },
-  { name: 'GTA 41', size: '1.5GB' },
-  { name: 'GTA 42', size: '1.5GB' },
-  { name: 'GTA 43', size: '1.5GB' },
-  { name: 'GTA 44', size: '1.5GB' },
-  { name: 'GTA 45', size: '1.5GB' },
-  { name: 'GTA 46', size: '1.5GB' },
-  { name: 'GTA 47', size: '1.5GB' },
-  { name: 'GTA 48', size: '1.5GB' },
-  { name: 'GTA 49', size: '1.5GB' },
-  { name: 'GTA 50', size: '1.5GB' },
-  { name: 'GTA 51', size: '1.5GB' },
-  { name: 'GTA 52', size: '1.5GB' },
-  { name: 'GTA 53', size: '1.5GB' },
-  { name: 'GTA 54', size: '1.5GB' },
-  { name: 'GTA 55', size: '1.5GB' },
-  { name: 'GTA 56', size: '1.5GB' },
-  { name: 'GTA 57', size: '1.5GB' },
-  { name: 'GTA 58', size: '1.5GB' },
-  { name: 'GTA 59', size: '1.5GB' },
-  { name: 'GTA 60', size: '1.5GB' },
-  { name: 'GTA 61', size: '1.5GB' },
-  { name: 'GTA 62', size: '1.5GB' },
-  { name: 'GTA 63', size: '1.5GB' },
-  { name: 'GTA 64', size: '1.5GB' },
-  { name: 'GTA 65', size: '1.5GB' },
-  { name: 'GTA 66', size: '1.5GB' },
-  { name: 'GTA 67', size: '1.5GB' },
-  { name: 'GTA 68', size: '1.5GB' },
-  { name: 'GTA 69', size: '1.5GB' },
-  { name: 'GTA 70', size: '1.5GB' },
-  { name: 'GTA 71', size: '1.5GB' },
-  { name: 'GTA 72', size: '1.5GB' },
-  { name: 'GTA 73', size: '1.5GB' },
-  { name: 'GTA 74', size: '1.5GB' },
-  { name: 'GTA 75', size: '1.5GB' },
-  { name: 'GTA 76', size: '1.5GB' },
-  { name: 'GTA 77', size: '1.5GB' },
-  { name: 'GTA 78', size: '1.5GB' },
-  { name: 'GTA 79', size: '1.5GB' },
-  { name: 'GTA 80', size: '1.5GB' },
-  { name: 'GTA 81', size: '1.5GB' },
-  { name: 'GTA 82', size: '1.5GB' },
-  { name: 'GTA 83', size: '1.5GB' },
-  { name: 'GTA 84', size: '1.5GB' },
-  { name: 'GTA 85', size: '1.5GB' },
-  { name: 'GTA 86', size: '1.5GB' },
-  { name: 'GTA 87', size: '1.5GB' },
-  { name: 'GTA 88', size: '1.5GB' },
-  { name: 'GTA 89', size: '1.5GB' },
-  { name: 'GTA 90', size: '1.5GB' },
-  { name: 'GTA 91', size: '1.5GB' },
-  { name: 'GTA 92', size: '1.5GB' },
-  { name: 'GTA 93', size: '1.5GB' },
-  { name: 'GTA 94', size: '1.5GB' },
-  { name: 'GTA 95', size: '1.5GB' },
-  { name: 'GTA 96', size: '1.5GB' },
-  { name: 'GTA 97', size: '1.5GB' },
-  { name: 'GTA 98', size: '1.5GB' },
-  { name: 'GTA 99', size: '1.5GB' },
-  { name: 'GTA 100', size: '1.5GB' },
-  { name: 'GTA 101', size: '1.5GB' },
-  { name: 'GTA 102', size: '1.5GB' },
-  { name: 'GTA 103', size: '1.5GB' },
-  { name: 'GTA 104', size: '1.5GB' },
-  { name: 'GTA 105', size: '1.5GB' }
+  { name: 'GTA 01', size: '100 Videos' },
+  { name: 'GTA 02', size: '100 Videos' },
+  { name: 'GTA 03', size: '100 Videos' },
+  { name: 'GTA 04', size: '100 Videos' },
+  { name: 'GTA 05', size: '100 Videos' },
+  { name: 'GTA 06', size: '100 Videos' },
+  { name: 'GTA 07', size: '100 Videos' },
+  { name: 'GTA 08', size: '100 Videos' },
+  { name: 'GTA 09', size: '100 Videos' },
+  { name: 'GTA 10', size: '100 Videos' },
+  { name: 'GTA 11', size: '100 Videos' },
+  { name: 'GTA 12', size: '100 Videos' },
+  { name: 'GTA 13', size: '100 Videos' },
+  { name: 'GTA 14', size: '100 Videos' },
+  { name: 'GTA 15', size: '100 Videos' },
+  { name: 'GTA 16', size: '100 Videos' },
+  { name: 'GTA 17', size: '100 Videos' },
+  { name: 'GTA 18', size: '100 Videos' },
+  { name: 'GTA 19', size: '100 Videos' },
+  { name: 'GTA 20', size: '100 Videos' },
+  { name: 'GTA 21', size: '100 Videos' },
+  { name: 'GTA 22', size: '100 Videos' },
+  { name: 'GTA 23', size: '100 Videos' },
+  { name: 'GTA 24', size: '100 Videos' },
+  { name: 'GTA 25', size: '100 Videos' },
+  { name: 'GTA 26', size: '100 Videos' },
+  { name: 'GTA 27', size: '100 Videos' },
+  { name: 'GTA 28', size: '100 Videos' },
+  { name: 'GTA 29', size: '100 Videos' },
+  { name: 'GTA 30', size: '100 Videos' },
+  { name: 'GTA 31', size: '100 Videos' },
+  { name: 'GTA 32', size: '100 Videos' },
+  { name: 'GTA 33', size: '100 Videos' },
+  { name: 'GTA 34', size: '100 Videos' },
+  { name: 'GTA 35', size: '100 Videos' },
+  { name: 'GTA 36', size: '100 Videos' },
+  { name: 'GTA 37', size: '100 Videos' },
+  { name: 'GTA 38', size: '100 Videos' },
+  { name: 'GTA 39', size: '100 Videos' },
+  { name: 'GTA 40', size: '100 Videos' },
+  { name: 'GTA 41', size: '100 Videos' },
+  { name: 'GTA 42', size: '100 Videos' },
+  { name: 'GTA 43', size: '100 Videos' },
+  { name: 'GTA 44', size: '100 Videos' },
+  { name: 'GTA 45', size: '100 Videos' },
+  { name: 'GTA 46', size: '100 Videos' },
+  { name: 'GTA 47', size: '100 Videos' },
+  { name: 'GTA 48', size: '100 Videos' },
+  { name: 'GTA 49', size: '100 Videos' },
+  { name: 'GTA 50', size: '100 Videos' },
+  { name: 'GTA 51', size: '100 Videos' },
+  { name: 'GTA 52', size: '100 Videos' },
+  { name: 'GTA 53', size: '100 Videos' },
+  { name: 'GTA 54', size: '100 Videos' },
+  { name: 'GTA 55', size: '100 Videos' },
+  { name: 'GTA 56', size: '100 Videos' },
+  { name: 'GTA 57', size: '100 Videos' },
+  { name: 'GTA 58', size: '100 Videos' },
+  { name: 'GTA 59', size: '100 Videos' },
+  { name: 'GTA 60', size: '100 Videos' },
+  { name: 'GTA 61', size: '100 Videos' },
+  { name: 'GTA 62', size: '100 Videos' },
+  { name: 'GTA 63', size: '100 Videos' },
+  { name: 'GTA 64', size: '100 Videos' },
+  { name: 'GTA 65', size: '100 Videos' },
+  { name: 'GTA 66', size: '100 Videos' },
+  { name: 'GTA 67', size: '100 Videos' },
+  { name: 'GTA 68', size: '100 Videos' },
+  { name: 'GTA 69', size: '100 Videos' },
+  { name: 'GTA 70', size: '100 Videos' },
+  { name: 'GTA 71', size: '100 Videos' },
+  { name: 'GTA 72', size: '100 Videos' },
+  { name: 'GTA 73', size: '100 Videos' },
+  { name: 'GTA 74', size: '100 Videos' },
+  { name: 'GTA 75', size: '100 Videos' },
+  { name: 'GTA 76', size: '100 Videos' },
+  { name: 'GTA 77', size: '100 Videos' },
+  { name: 'GTA 78', size: '100 Videos' },
+  { name: 'GTA 79', size: '100 Videos' },
+  { name: 'GTA 80', size: '100 Videos' },
+  { name: 'GTA 81', size: '100 Videos' },
+  { name: 'GTA 82', size: '100 Videos' },
+  { name: 'GTA 83', size: '100 Videos' },
+  { name: 'GTA 84', size: '100 Videos' },
+  { name: 'GTA 85', size: '100 Videos' },
+  { name: 'GTA 86', size: '100 Videos' },
+  { name: 'GTA 87', size: '100 Videos' },
+  { name: 'GTA 88', size: '100 Videos' },
+  { name: 'GTA 89', size: '100 Videos' },
+  { name: 'GTA 90', size: '100 Videos' }
 ];
 
 const $ = id => document.getElementById(id);
@@ -171,15 +156,13 @@ function amount(n) {
 function sorted() {
   return [...selected].sort((a, b) => a - b);
 }
-function parseSizeGB(sizeStr) {
-  const m = String(sizeStr || '').match(/([\d.]+)\s*(gb|mb)/i);
-  if (!m) return 0;
-  const val = parseFloat(m[1]);
-  return m[2].toLowerCase() === 'mb' ? val / 1024 : val;
+function parseVideoCount(sizeStr) {
+  const m = String(sizeStr || '').match(/(\d+)/);
+  return m ? parseInt(m[1], 10) : 100;
 }
 function totalSizeLabel() {
-  const total = sorted().reduce((sum, i) => sum + parseSizeGB(folders[i - 1].size), 0);
-  return total === 0 ? '0 GB' : `~${Number.isInteger(total) ? total : total.toFixed(1)} GB`;
+  const total = sorted().reduce((sum, i) => sum + parseVideoCount(folders[i - 1].size), 0);
+  return `${total} Videos`;
 }
 
 
@@ -198,21 +181,40 @@ function render() {
     ) {
       return;
     }
-    const row = document.createElement('div');
-    row.className = 'folder-row';
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'folder' + (selected.has(i) ? ' selected' : '');
     b.dataset.folderIndex = String(i);
+
+    const topRow = document.createElement('div');
+    topRow.className = 'folder-top';
+
+    const textWrap = document.createElement('div');
+    textWrap.className = 'folder-meta';
     const name = document.createElement('span');
     name.textContent = title;
-    name.style.display = 'block';
     const size = document.createElement('small');
     size.textContent = folder.size;
-    size.style.display = 'block';
-    size.style.marginTop = '4px';
-    size.style.opacity = '.8';
-    b.append(name, size);
+    textWrap.append(name, size);
+
+    const previewBtn = document.createElement('span');
+    previewBtn.className = 'folder-preview-chip';
+    previewBtn.setAttribute('role', 'button');
+    previewBtn.tabIndex = 0;
+    previewBtn.textContent = 'Preview';
+    previewBtn.setAttribute('aria-label', `Preview ${title}`);
+    const openPreview = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof window.openFolderPreview === 'function') window.openFolderPreview(i);
+    };
+    previewBtn.addEventListener('click', openPreview);
+    previewBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') openPreview(e);
+    });
+
+    topRow.append(textWrap, previewBtn);
+    b.appendChild(topRow);
     b.setAttribute('aria-pressed', String(selected.has(i)));
     b.addEventListener('click', () => {
       const nowSelected = !selected.has(i);
@@ -223,17 +225,7 @@ function render() {
       b.setAttribute('aria-pressed', String(nowSelected));
       updateSelectionUI();
     });
-    const viewBtn = document.createElement('button');
-    viewBtn.type = 'button';
-    viewBtn.className = 'view-folder-btn';
-    viewBtn.textContent = 'View Folder';
-    viewBtn.setAttribute('aria-label', `View ${title}`);
-    viewBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (typeof window.openFolderPreview === 'function') window.openFolderPreview(i);
-    });
-    row.append(b, viewBtn);
-    frag.appendChild(row);
+    frag.appendChild(b);
   });
   grid.innerHTML = '';
   grid.appendChild(frag);
@@ -282,7 +274,7 @@ function updateSelectionUI() {
             ? '6–10 folders · ₹500'
             : n <= 20
               ? '11–20 folders · ₹700'
-              : '21–105 folders · ₹1,000';
+              : '21–90 folders · ₹1,000';
   $('reviewOrder').disabled = !(n >= 1 && p !== null);
 }
 
@@ -1038,11 +1030,10 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
   const titleEl = document.getElementById('folderPreviewTitle');
   const metaEl = document.getElementById('folderPreviewMeta');
   const imgEl = document.getElementById('folderPreviewImg');
-  const fallbackEl = document.getElementById('folderPreviewFallback');
   const prevBtn = document.getElementById('fpPrevBtn');
   const nextBtn = document.getElementById('fpNextBtn');
   const selectBtn = document.getElementById('fpSelectBtn');
-  if (!modal || !titleEl || !imgEl || !fallbackEl) return;
+  if (!modal || !titleEl || !imgEl) return;
 
   let currentIdx = 1;
 
@@ -1059,16 +1050,6 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
     const folder = folders[currentIdx - 1];
     titleEl.textContent = folder ? folder.name : `Folder ${currentIdx}`;
     if (metaEl) metaEl.textContent = `FOLDER ${String(currentIdx).padStart(2, '0')} / ${total} · ${folder ? folder.size : ''}`;
-    fallbackEl.hidden = true;
-    imgEl.hidden = false;
-    imgEl.onload = () => {
-      imgEl.hidden = false;
-      fallbackEl.hidden = true;
-    };
-    imgEl.onerror = () => {
-      imgEl.hidden = true;
-      fallbackEl.hidden = false;
-    };
     imgEl.src = `CATEGORY/cat${currentIdx}.png`;
     syncSelectBtn();
   }
