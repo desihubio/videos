@@ -4,7 +4,6 @@ const selected = new Set();
 
 // Edit each folder's name and size independently below.
 const folders = [
-  
   { name: 'Aunty Lover', size: '107 Videos' },
   { name: 'bdsm', size: '163 Videos' },
   { name: 'BEST MOM_SON', size: '183 Videos' },
