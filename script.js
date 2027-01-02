@@ -1286,8 +1286,8 @@ window.addEventListener('resize', syncMobileCartBar, { passive: true });
 
   const sections = [
     { hash: '#home', el: document.querySelector('#home') },
-    { hash: '#membership', el: document.querySelector('#membership') },
-    { hash: '#catalog', el: document.querySelector('#catalog') }
+    { hash: '#catalog', el: document.querySelector('#catalog') },
+    { hash: '#membership', el: document.querySelector('#membership') }
   ].filter(item => item.el);
 
   function syncByScroll() {
