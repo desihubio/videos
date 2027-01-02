@@ -2737,3 +2737,61 @@ button, a, .folder, .folder-preview-chip, .guide-video-btn, .membership-join-but
 .header nav.nav-boxed a.nav-pill:active{
   outline:none !important;
 }
+
+
+/* v70: Full-bleed fit-to-screen folder preview image + scroll to Proceed button on DONE */
+.fp-fullscreen-card{
+  padding:10px 12px 12px !important;
+  gap:8px !important;
+}
+.fp-header{
+  gap:8px !important;
+}
+.fp-head-text h2,
+.fp-title-row{
+  font-size:clamp(18px,2.6vw,25px) !important;
+}
+.fp-close-btn{
+  width:34px !important;
+  height:34px !important;
+  font-size:21px !important;
+}
+.folder-preview-stage.fp-auto-stage{
+  flex:1 1 auto !important;
+  width:100% !important;
+  height:100% !important;
+  min-height:0 !important;
+  max-height:none !important;
+  margin:0 !important;
+  padding:4px !important;
+  border-radius:10px !important;
+}
+.folder-preview-stage.fp-auto-stage img{
+  width:100% !important;
+  height:100% !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  object-fit:contain !important;
+  border-radius:6px !important;
+}
+@media(max-width:650px){
+  .fp-fullscreen-card{
+    padding:8px 10px 10px !important;
+    gap:6px !important;
+  }
+  .folder-preview-stage.fp-auto-stage{
+    flex:1 1 auto !important;
+    width:100% !important;
+    height:100% !important;
+    max-height:none !important;
+    min-height:0 !important;
+    padding:2px !important;
+  }
+  .folder-preview-stage.fp-auto-stage img{
+    width:100% !important;
+    height:100% !important;
+    max-width:100% !important;
+    max-height:100% !important;
+    object-fit:contain !important;
+  }
+}
