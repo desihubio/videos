@@ -113,6 +113,8 @@ const $ = id => document.getElementById(id);
 const grid = $('folderGrid');
 let currentOrderId = '';
 let previewIdx = 1;
+let activeLayer = 'A';
+const imgCache = new Map();
 
 function amount(n) {
   if (n < 1) return null;
@@ -124,7 +126,7 @@ function amount(n) {
 }
 function sorted() { return [...selected].sort((a, b) => a - b); }
 function totalVideos() {
-  const sum = sorted().reduce((acc, i) => acc + (parseInt(String(folders[i - 1].size).match(/(\d+)/)?.[1] || '100', 10)), 0);
+  const sum = sorted().reduce((acc, i) => acc + parseInt(String(folders[i - 1].size).match(/(\d+)/)?.[1] || '100', 10), 0);
   return `${sum} Videos`;
 }
 function ensureOrderId() {
@@ -218,16 +220,46 @@ function closeModal(id) {
   if (!document.querySelector('.modal.open')) document.body.style.overflow = '';
 }
 
+// Instant preloading cache (±3 neighbors) for zero-lag switching
+function preloadNeighbor(idx) {
+  const total = folders.length;
+  const norm = ((idx - 1 + total) % total) + 1;
+  const src = `CATEGORY/cat${norm}.jpg`;
+  if (imgCache.has(src)) return;
+  const im = new Image();
+  im.decoding = 'async';
+  im.src = src;
+  imgCache.set(src, im);
+}
+
+function swapPreviewImage(src) {
+  const imgA = $('previewImgA');
+  const imgB = $('previewImgB');
+  const incoming = activeLayer === 'A' ? imgB : imgA;
+  const outgoing = activeLayer === 'A' ? imgA : imgB;
+  const commit = () => {
+    incoming.classList.add('active');
+    outgoing.classList.remove('active');
+    activeLayer = activeLayer === 'A' ? 'B' : 'A';
+  };
+  incoming.onload = commit;
+  incoming.onerror = commit;
+  incoming.src = src;
+  if (incoming.complete && incoming.naturalWidth > 0) commit();
+}
+
 function openPreview(idx) {
   const total = folders.length;
   previewIdx = ((idx - 1 + total) % total) + 1;
   const f = folders[previewIdx - 1];
   $('previewMeta').textContent = `${String(previewIdx).padStart(2, '0')} / ${total} · ${f.size}`;
   $('previewTitle').textContent = f.name;
-  $('previewImg').src = `CATEGORY/cat${previewIdx}.jpg`;
+  swapPreviewImage(`CATEGORY/cat${previewIdx}.jpg`);
   const sel = selected.has(previewIdx);
   $('togglePreviewSelect').textContent = sel ? 'SELECTED ✓' : 'SELECT';
   openModal('previewModal');
+  // Preload neighbors for instant switching
+  [1, -1, 2, -2, 3, -3].forEach(offset => preloadNeighbor(previewIdx + offset));
 }
 
 $('search').addEventListener('input', renderFolders);
@@ -269,7 +301,21 @@ $('togglePreviewSelect').addEventListener('click', () => {
   $('togglePreviewSelect').textContent = selected.has(previewIdx) ? 'SELECTED ✓' : 'SELECT';
   renderFolders();
 });
+$('previewDoneBtn').addEventListener('click', () => {
+  closeModal('previewModal');
+  $('proceedBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
 
+// Keyboard navigation inside preview modal
+document.addEventListener('keydown', e => {
+  if ($('previewModal').classList.contains('open')) {
+    if (e.key === 'ArrowLeft') openPreview(previewIdx - 1);
+    if (e.key === 'ArrowRight') openPreview(previewIdx + 1);
+  }
+  if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach(m => closeModal(m.id));
+});
+
+// Demo + Guide + Proof media viewer
 document.querySelectorAll('[data-guide]').forEach(btn => {
   btn.addEventListener('click', () => {
     $('mediaTitle').textContent = btn.dataset.title || 'GUIDE';
@@ -282,9 +328,9 @@ document.querySelectorAll('[data-guide]').forEach(btn => {
   });
 });
 
-document.querySelectorAll('.proof-card').forEach(btn => {
+document.querySelectorAll('.proof-card, .demo-card').forEach(btn => {
   btn.addEventListener('click', () => {
-    $('mediaTitle').textContent = btn.querySelector('span')?.textContent || 'PROOF';
+    $('mediaTitle').textContent = btn.dataset.title || btn.querySelector('span')?.textContent || 'PREVIEW';
     const v = $('mediaVideo');
     const img = $('mediaImg');
     if (btn.dataset.type === 'video') {
@@ -304,8 +350,42 @@ document.querySelectorAll('.proof-card').forEach(btn => {
 
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.close)));
 document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); }));
-document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach(m => closeModal(m.id)); });
 
+// Scroll reveal animation
+const reveals = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.classList.add('in-view');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => io.observe(el));
+} else {
+  reveals.forEach(el => el.classList.add('in-view'));
+}
+
+// Active nav link sync
+const navLinks = [...document.querySelectorAll('.nav-link')];
+const sections = navLinks.map(a => ({ a, el: document.querySelector(a.getAttribute('href')) })).filter(x => x.el);
+let lockHash = '', lockTimer = null;
+navLinks.forEach(a => a.addEventListener('click', () => {
+  lockHash = a.getAttribute('href');
+  navLinks.forEach(n => n.classList.toggle('current', n === a));
+  clearTimeout(lockTimer);
+  lockTimer = setTimeout(() => lockHash = '', 900);
+}));
+window.addEventListener('scroll', () => {
+  if (lockHash) return;
+  const y = window.scrollY + 140;
+  let cur = '#top';
+  for (const s of sections) if (s.el.offsetTop <= y) cur = s.a.getAttribute('href');
+  navLinks.forEach(n => n.classList.toggle('current', n.getAttribute('href') === cur));
+}, { passive: true });
+
+// Age gate
 $('confirmAdult').addEventListener('click', () => {
   try { sessionStorage.setItem('llAdultOk', '1'); } catch (_) {}
   document.body.classList.remove('age-locked');

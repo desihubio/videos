@@ -7,67 +7,120 @@
 <title>Lusty Laila | Exclusive Collection</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=omen-clean-74">
+<link rel="stylesheet" href="style.css?v=omen-clean-75">
 </head>
 <body class="age-locked">
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
 
 <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
   <div class="age-gate-card">
     <div class="age-gate-mark">18<span>+</span></div>
+    <span class="kicker">AGE-RESTRICTED</span>
     <h1 id="ageGateTitle">Adults <i>only.</i></h1>
-    <p>18+ confirmation required to continue.</p>
-    <button type="button" class="btn-primary" id="confirmAdult">ENTER (18+)</button>
-    <button type="button" class="btn-ghost" id="leaveSite">EXIT</button>
+    <p>Please confirm you are 18+ to enter this website.</p>
+    <button type="button" class="btn-primary full" id="confirmAdult">I AM 18+ — ENTER</button>
+    <button type="button" class="btn-ghost full" id="leaveSite">EXIT</button>
   </div>
 </div>
 
 <header class="topbar">
   <a class="brand" href="#top"><span class="mark">LL</span><span>LUSTY <em>LAILA</em></span></a>
-  <nav class="nav">
-    <a href="#membership">MEMBERSHIP</a>
-    <a href="#folders">FOLDERS</a>
-    <a href="#proofs">PROOFS</a>
+  <nav class="nav" id="nav">
+    <a class="nav-link current" href="#top">HOME</a>
+    <a class="nav-link" href="#demos">DEMOS</a>
+    <a class="nav-link" href="#membership">MEMBERSHIP</a>
+    <a class="nav-link" href="#folders">FOLDERS</a>
+    <a class="nav-link" href="#proofs">PROOFS</a>
     <a class="nav-cta" href="https://t.me/lustylailabot" target="_blank" rel="noopener noreferrer">HELP</a>
   </nav>
 </header>
 
 <main id="top">
-  <section class="hero">
+  <section class="hero reveal">
     <div class="hero-copy">
-      <span class="pill">160+ GB · 105 FOLDERS · DIRECT DRIVE</span>
+      <span class="pill">✦ 160+ GB · 105 FOLDERS · DIRECT DRIVE</span>
       <h1>THE EXCLUSIVE <i>COLLECTION.</i></h1>
-      <p>Choose ₹49 VIP channel membership or pick exact folders for direct Google Drive delivery via Telegram.</p>
+      <p>Join our <strong>₹49 VIP channel</strong> for daily videos, or pick exact folders for direct Google Drive delivery via Telegram.</p>
       <div class="hero-actions">
-        <a class="btn-primary" href="#membership">₹49 MEMBERSHIP</a>
+        <a class="btn-primary" href="#membership">₹49 VIP MEMBERSHIP</a>
         <a class="btn-secondary" href="#folders">PICK FOLDERS</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>105</b><span>FOLDERS</span></div>
+        <div><b>160+ GB</b><span>COLLECTION</span></div>
+        <div><b>₹49</b><span>7-DAY VIP</span></div>
       </div>
     </div>
     <div class="hero-media">
-      <img src="hero.png" alt="Lusty Laila collection preview">
+      <div class="hero-glow"></div>
+      <img src="hero.png" alt="Lusty Laila exclusive collection artwork">
     </div>
   </section>
 
-  <section class="section" id="membership">
+  <!-- Demo Videos Section (restored & upgraded) -->
+  <section class="section reveal" id="demos">
+    <div class="section-head">
+      <div>
+        <span class="kicker">WATCH BEFORE YOU JOIN</span>
+        <h2>DEMO <i>VIDEOS</i></h2>
+      </div>
+      <span class="badge-pill">CLICK TO PLAY</span>
+    </div>
+    <div class="demo-grid">
+      <button type="button" class="demo-card" data-media="screenshot.mp4" data-type="video" data-title="DEMO PREVIEW">
+        <video src="screenshot.mp4" muted playsinline autoplay loop preload="metadata"></video>
+        <span class="demo-play">▶</span>
+        <span class="demo-label">DEMO / 01</span>
+      </button>
+      <button type="button" class="demo-card" data-media="screenshot1.png" data-type="image" data-title="PREVIEW 01">
+        <img src="screenshot1.png" alt="Demo screenshot 1">
+        <span class="demo-label">PREVIEW / 01</span>
+      </button>
+      <button type="button" class="demo-card" data-media="screenshot2.png" data-type="image" data-title="PREVIEW 02">
+        <img src="screenshot2.png" alt="Demo screenshot 2">
+        <span class="demo-label">PREVIEW / 02</span>
+      </button>
+      <button type="button" class="demo-card" data-media="screenshot3.png" data-type="image" data-title="PREVIEW 03">
+        <img src="screenshot3.png" alt="Demo screenshot 3">
+        <span class="demo-label">PREVIEW / 03</span>
+      </button>
+      <button type="button" class="demo-card" data-media="screenshot4.png" data-type="image" data-title="PREVIEW 04">
+        <img src="screenshot4.png" alt="Demo screenshot 4">
+        <span class="demo-label">PREVIEW / 04</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Membership Section -->
+  <section class="section reveal" id="membership">
     <div class="vip-card">
       <div class="vip-left">
-        <span class="kicker">7-DAY CHANNEL ACCESS</span>
+        <span class="kicker">✦ 7-DAY UNLIMITED ACCESS</span>
         <h2>VIP <i>MEMBERSHIP</i></h2>
-        <p>50+ daily videos in our private Telegram channel. Exclusive folders are sold separately.</p>
+        <p>Get 50+ exclusive videos daily in our private Telegram channel with regular updates.</p>
+        <ul class="vip-list">
+          <li>Daily unseen uploads in private channel</li>
+          <li>Instant Telegram bot onboarding</li>
+          <li>Note: Exclusive folders are separate</li>
+        </ul>
       </div>
       <div class="vip-right">
         <div class="price-tag"><b>₹49</b><span>/ 7 days</span></div>
         <div class="vip-actions">
-          <a class="btn-primary" href="https://t.me/lustylailabot?start=vip" target="_blank" rel="noopener noreferrer">JOIN ON TELEGRAM</a>
-          <button type="button" class="btn-secondary" data-guide="help.mp4" data-title="HOW TO JOIN MEMBERSHIP">WATCH GUIDE</button>
+          <a class="btn-primary full" href="https://t.me/lustylailabot?start=vip" target="_blank" rel="noopener noreferrer">JOIN ON TELEGRAM</a>
+          <button type="button" class="btn-secondary full" data-guide="help.mp4" data-title="HOW TO JOIN MEMBERSHIP">WATCH GUIDE</button>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="folders">
+  <!-- Folders Section -->
+  <section class="section reveal" id="folders">
     <div class="section-head">
       <div>
-        <span class="kicker">PACKAGE PRICING</span>
+        <span class="kicker">PACKAGE PRICING · 105 FOLDERS</span>
         <h2>EXCLUSIVE <i>FOLDERS</i></h2>
       </div>
       <button type="button" class="btn-secondary" data-guide="help2.mp4" data-title="HOW TO BUY FOLDERS">HOW IT WORKS</button>
@@ -78,7 +131,7 @@
       <div><span>5 Folders</span><b>₹200</b></div>
       <div><span>15 Folders</span><b>₹500</b></div>
       <div><span>50 Folders</span><b>₹1,200</b></div>
-      <div><span>All 105 Folders</span><b>₹1,999</b></div>
+      <div class="best"><span>All 105 Folders</span><b>₹1,999</b></div>
     </div>
 
     <div class="catalog-grid">
@@ -102,34 +155,36 @@
         </div>
         <p class="slab-note" id="slabNote">Select at least 1 folder.</p>
         <button type="button" class="btn-primary full" id="proceedBtn" disabled>COPY &amp; ORDER ON TELEGRAM</button>
-        <p class="personal-note">Keep purchased links personal — do not share.</p>
+        <p class="personal-note">♥ Keep purchased links personal — do not share.</p>
       </aside>
     </div>
   </section>
 
-  <section class="section" id="proofs">
+  <!-- Proofs Section -->
+  <section class="section reveal" id="proofs">
     <div class="section-head">
       <div>
         <span class="kicker">VERIFIED ACTIVITY</span>
         <h2>RECENT <i>PROOFS</i></h2>
       </div>
+      <span class="badge-pill">LIVE ORDERS</span>
     </div>
     <div class="proof-grid">
-      <button type="button" class="proof-card" data-media="sale.png" data-type="image"><img src="sale.png" alt="Proof 1"><span>PROOF 01</span></button>
-      <button type="button" class="proof-card" data-media="sale2.png" data-type="image"><img src="sale2.png" alt="Proof 2"><span>PROOF 02</span></button>
-      <button type="button" class="proof-card" data-media="sale3.png" data-type="image"><img src="sale3.png" alt="Proof 3"><span>PROOF 03</span></button>
-      <button type="button" class="proof-card" data-media="sale4.png" data-type="image"><img src="sale4.png" alt="Proof 4"><span>PROOF 04</span></button>
-      <button type="button" class="proof-card" data-media="sale.mp4" data-type="video"><video src="sale.mp4" muted playsinline autoplay loop preload="metadata"></video><span>VIDEO PROOF</span></button>
+      <button type="button" class="proof-card" data-media="sale.png" data-type="image" data-title="PROOF 01"><img src="sale.png" alt="Proof 1"><span>PROOF 01</span></button>
+      <button type="button" class="proof-card" data-media="sale2.png" data-type="image" data-title="PROOF 02"><img src="sale2.png" alt="Proof 2"><span>PROOF 02</span></button>
+      <button type="button" class="proof-card" data-media="sale3.png" data-type="image" data-title="PROOF 03"><img src="sale3.png" alt="Proof 3"><span>PROOF 03</span></button>
+      <button type="button" class="proof-card" data-media="sale4.png" data-type="image" data-title="PROOF 04"><img src="sale4.png" alt="Proof 4"><span>PROOF 04</span></button>
+      <button type="button" class="proof-card" data-media="sale.mp4" data-type="video" data-title="VIDEO PROOF"><video src="sale.mp4" muted playsinline autoplay loop preload="metadata"></video><span>VIDEO PROOF</span></button>
     </div>
   </section>
 </main>
 
 <footer class="footer">
-  <span>LUSTY LAILA · 18+ ONLY</span>
+  <span>LUSTY LAILA · 18+ ONLY · DIRECT DRIVE DELIVERY</span>
   <a href="https://t.me/lustylailabot" target="_blank" rel="noopener noreferrer">@lustylailabot</a>
 </footer>
 
-<!-- Order / Copy Modal -->
+<!-- Order Summary Modal -->
 <div class="modal" id="orderModal" aria-hidden="true">
   <div class="modal-card">
     <button type="button" class="modal-close" data-close="orderModal">×</button>
@@ -145,7 +200,7 @@
   </div>
 </div>
 
-<!-- Folder Preview Modal -->
+<!-- Fast Full-Screen Folder Preview Modal -->
 <div class="modal" id="previewModal" aria-hidden="true">
   <div class="modal-card preview-card">
     <div class="preview-head">
@@ -156,12 +211,14 @@
       <button type="button" class="modal-close" data-close="previewModal">×</button>
     </div>
     <div class="preview-stage">
-      <img id="previewImg" src="" alt="Folder preview">
+      <img id="previewImgA" class="preview-layer active" src="" alt="Folder preview" decoding="sync">
+      <img id="previewImgB" class="preview-layer" src="" alt="Folder preview" decoding="sync">
     </div>
     <div class="preview-actions">
-      <button type="button" class="btn-secondary" id="prevFolder">PREV</button>
+      <button type="button" class="btn-secondary" id="prevFolder">‹ PREV</button>
       <button type="button" class="btn-primary" id="togglePreviewSelect">SELECT</button>
-      <button type="button" class="btn-secondary" id="nextFolder">NEXT</button>
+      <button type="button" class="btn-secondary" id="nextFolder">NEXT ›</button>
+      <button type="button" class="btn-done" id="previewDoneBtn">DONE ✓</button>
     </div>
   </div>
 </div>
@@ -176,6 +233,6 @@
   </div>
 </div>
 
-<script src="script.js?v=omen-clean-74"></script>
+<script src="script.js?v=omen-clean-75"></script>
 </body>
 </html>
