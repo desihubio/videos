@@ -1,238 +1,334 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080509">
-<title>Lusty Laila | Exclusive Collection</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090408">
+<title>Lusty Laila | Exclusive Folder Checkout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=omen-clean-75">
+<link rel="stylesheet" href="style.css?v=omen-clean-73">
 </head>
-<body class="age-locked">
-
-<div class="ambient ambient-one"></div>
-<div class="ambient ambient-two"></div>
-
+<body>
+<!-- Mandatory age gate: visitors must confirm before viewing the collection -->
 <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
   <div class="age-gate-card">
     <div class="age-gate-mark">18<span>+</span></div>
-    <span class="kicker">AGE-RESTRICTED</span>
+    <span class="eyebrow">AGE-RESTRICTED WEBSITE</span>
     <h1 id="ageGateTitle">Adults <i>only.</i></h1>
-    <p>Please confirm you are 18+ to enter this website.</p>
-    <button type="button" class="btn-primary full" id="confirmAdult">I AM 18+ — ENTER</button>
-    <button type="button" class="btn-ghost full" id="leaveSite">EXIT</button>
+    <p><strong>This website is strictly for adults aged 18 and above.</strong> By continuing, you confirm that you are at least 18 years old and legally permitted to view the material in your location.</p>
+    <p class="age-gate-warning">If you are under 18, please leave this page now.</p>
+    <button type="button" class="modal-primary" id="confirmAdult">I AM 18 OR OLDER — ENTER</button>
+    <button type="button" class="age-leave" id="leaveSite">I AM UNDER 18</button>
   </div>
 </div>
-
-<header class="topbar">
-  <a class="brand" href="#top"><span class="mark">LL</span><span>LUSTY <em>LAILA</em></span></a>
-  <nav class="nav" id="nav">
-    <a class="nav-link current" href="#top">HOME</a>
-    <a class="nav-link" href="#demos">DEMOS</a>
-    <a class="nav-link" href="#membership">MEMBERSHIP</a>
-    <a class="nav-link" href="#folders">FOLDERS</a>
-    <a class="nav-link" href="#proofs">PROOFS</a>
-    <a class="nav-cta" href="https://t.me/lustylailabot" target="_blank" rel="noopener noreferrer">HELP</a>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="header">
+  <a class="logo" href="#home"><span class="logo-symbol">L<span>L</span></span><span>LUSTY<em>LAILA</em></span></a>
+  <nav id="nav" class="nav-boxed">
+    <a class="current nav-pill" href="#home">HOME</a>
+    <a class="nav-pill" href="#membership">MEMBERSHIP</a>
+    <a class="nav-pill" href="#catalog">FOLDERS</a>
+    <a class="nav-pill nav-help-pill" href="#footer" id="supportNavLink">HELP</a>
   </nav>
 </header>
 
-<main id="top">
-  <section class="hero reveal">
-    <div class="hero-copy">
-      <span class="pill">✦ 160+ GB · 105 FOLDERS · DIRECT DRIVE</span>
-      <h1>THE EXCLUSIVE <i>COLLECTION.</i></h1>
-      <p>Join our <strong>₹49 VIP channel</strong> for daily videos, or pick exact folders for direct Google Drive delivery via Telegram.</p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="#membership">₹49 VIP MEMBERSHIP</a>
-        <a class="btn-secondary" href="#folders">PICK FOLDERS</a>
-      </div>
-      <div class="hero-stats">
-        <div><b>105</b><span>FOLDERS</span></div>
-        <div><b>160+ GB</b><span>COLLECTION</span></div>
-        <div><b>₹49</b><span>7-DAY VIP</span></div>
-      </div>
-    </div>
-    <div class="hero-media">
-      <div class="hero-glow"></div>
-      <img src="hero.png" alt="Lusty Laila exclusive collection artwork">
-    </div>
-  </section>
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="kicker"><span></span> EXCLUSIVE COLLECTION <span></span></div>
+    <h1>THE<br>EXCLUSIVE<br><i>COLLECTION.</i></h1>
+    <p class="hero-sub hero-sub-rich">Unlock <span class="hero-sub-accent">exclusive Telegram channel membership</span>, or pick your private video folders from the collection of <strong>160+ GB</strong> now — all in one place.</p>
+    <div class="hero-pills"><span>✦ 160+ GB Collection</span><span>✦ Direct Drive Delivery</span><span>✦ Fast Order Summary</span></div>
+    <a class="primary-link hero-explore-btn" href="#membership">EXPLORE OUR MEMBERSHIP AND EXCLUSIVE FOLDERS</a>
+  </div>
+  <div class="hero-art hero-photo" aria-label="Study Material promotional artwork">
+    <img src="hero.png" alt="Study Material red neon collection artwork">
+    <span class="photo-glow"></span><span class="photo-caption">EXCLUSIVE <b>FOLDERS</b></span>
+  </div>
+  <div class="hero-bottom"><span>01 / CURATED FOLDERS</span><span>SCROLL TO SELECT ↓</span></div>
+</section>
 
-  <!-- Demo Videos Section (restored & upgraded) -->
-  <section class="section reveal" id="demos">
-    <div class="section-head">
-      <div>
-        <span class="kicker">WATCH BEFORE YOU JOIN</span>
-        <h2>DEMO <i>VIDEOS</i></h2>
-      </div>
-      <span class="badge-pill">CLICK TO PLAY</span>
-    </div>
-    <div class="demo-grid">
-      <button type="button" class="demo-card" data-media="screenshot.mp4" data-type="video" data-title="DEMO PREVIEW">
-        <video src="screenshot.mp4" muted playsinline autoplay loop preload="metadata"></video>
-        <span class="demo-play">▶</span>
-        <span class="demo-label">DEMO / 01</span>
-      </button>
-      <button type="button" class="demo-card" data-media="screenshot1.png" data-type="image" data-title="PREVIEW 01">
-        <img src="screenshot1.png" alt="Demo screenshot 1">
-        <span class="demo-label">PREVIEW / 01</span>
-      </button>
-      <button type="button" class="demo-card" data-media="screenshot2.png" data-type="image" data-title="PREVIEW 02">
-        <img src="screenshot2.png" alt="Demo screenshot 2">
-        <span class="demo-label">PREVIEW / 02</span>
-      </button>
-      <button type="button" class="demo-card" data-media="screenshot3.png" data-type="image" data-title="PREVIEW 03">
-        <img src="screenshot3.png" alt="Demo screenshot 3">
-        <span class="demo-label">PREVIEW / 03</span>
-      </button>
-      <button type="button" class="demo-card" data-media="screenshot4.png" data-type="image" data-title="PREVIEW 04">
-        <img src="screenshot4.png" alt="Demo screenshot 4">
-        <span class="demo-label">PREVIEW / 04</span>
-      </button>
-    </div>
-  </section>
+<section class="membership-feature section-wrap membership-main-card" id="membership">
+  <div class="membership-feature-copy">
+    <span class="membership-kicker">✦ EXCLUSIVE MEMBERSHIP · UNLIMITED ACCESS</span>
+    <h2>YOUR PASS TO THE <i>UNSEEN.</i></h2>
+    <p>Daily exclusive videos in our private channel with regular updates.</p>
+    <span class="membership-validity">7 DAYS · UNLIMITED ACCESS · REGULAR UPDATES</span>
+    <div class="membership-price-large"><span>JUST</span><strong>₹49</strong><small>/ 7 DAYS</small></div>
+  </div>
+  <div class="membership-action-panel">
+    <span class="membership-kicker">YOUR MEMBERSHIP STARTS HERE</span>
+    <ul class="membership-checks">
+      <li>Access to the exclusive members channel</li>
+      <li>Unseen video collection</li>
+      <li>Get 50+ exclusive videos DAILY</li>
+      <li>Renew anytime to continue access</li>
+    </ul>
+    <p class="membership-folder-note">Note: EXCLUSIVE FOLDERS are not included in membership.</p>
+    <button class="membership-join-button" id="openMembershipPayBtn" type="button">JOIN EXCLUSIVE MEMBERSHIP</button>
+    <button class="guide-video-btn" id="openMembershipGuideBtn" type="button" data-guide-video="help.mp4" data-guide-title="HOW TO GET EXCLUSIVE TELEGRAM CHANNEL MEMBERSHIP">HOW TO GET MEMBERSHIP</button>
+    <small class="membership-secure-note">18+ ONLY · Payment and membership instructions are provided by our Telegram bot.</small>
+  </div>
+</section>
 
-  <!-- Membership Section -->
-  <section class="section reveal" id="membership">
-    <div class="vip-card">
-      <div class="vip-left">
-        <span class="kicker">✦ 7-DAY UNLIMITED ACCESS</span>
-        <h2>VIP <i>MEMBERSHIP</i></h2>
-        <p>Get 50+ exclusive videos daily in our private Telegram channel with regular updates.</p>
-        <ul class="vip-list">
-          <li>Daily unseen uploads in private channel</li>
-          <li>Instant Telegram bot onboarding</li>
-          <li>Note: Exclusive folders are separate</li>
-        </ul>
-      </div>
-      <div class="vip-right">
-        <div class="price-tag"><b>₹49</b><span>/ 7 days</span></div>
-        <div class="vip-actions">
-          <a class="btn-primary full" href="https://t.me/lustylailabot?start=vip" target="_blank" rel="noopener noreferrer">JOIN ON TELEGRAM</a>
-          <button type="button" class="btn-secondary full" data-guide="help.mp4" data-title="HOW TO JOIN MEMBERSHIP">WATCH GUIDE</button>
+
+<section class="catalog-section section-wrap" id="catalog">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">160+ GB · 105 FOLDERS</span>
+      <h2>EXCLUSIVE <i>FOLDERS.</i></h2>
+      <p class="section-intro gdrive-line-highlight">✦ Get direct G-Drive links of your selected folders in Telegram</p>
+    </div>
+    <div class="cart-status" id="cartStatus">YOUR CART <b id="cartCount">0</b></div>
+  </div>
+  <div class="catalog-merged-box">
+    <div class="catalog-merged-grid">
+      <div class="merged-col">
+        <div class="panel-title"><span>FOLDER PRICE LIST</span><span class="live-dot"></span></div>
+        <div class="price-list">
+          <div><span>1 FOLDER</span><b>₹50</b></div>
+          <div><span>5 FOLDERS</span><b>₹200</b></div>
+          <div><span>15 FOLDERS</span><b>₹500</b></div>
+          <div><span>50 FOLDERS</span><b>₹1,200</b></div>
+          <div><span>COMPLETE 105 FOLDERS</span><b>₹1,999</b></div>
+        </div>
+        <div class="opt1-actions">
+          <button class="open-folders-btn" id="openFolderPickerBtn" type="button">OPEN FOLDER LIST</button>
+          <button class="opt1-guide-link" id="openFoldersGuideBtn" type="button" data-guide-video="help2.mp4" data-guide-title="HOW TO PURCHASE EXCLUSIVE FOLDERS">HOW TO GET EXCLUSIVE FOLDERS</button>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Folders Section -->
-  <section class="section reveal" id="folders">
-    <div class="section-head">
-      <div>
-        <span class="kicker">PACKAGE PRICING · 105 FOLDERS</span>
-        <h2>EXCLUSIVE <i>FOLDERS</i></h2>
-      </div>
-      <button type="button" class="btn-secondary" data-guide="help2.mp4" data-title="HOW TO BUY FOLDERS">HOW IT WORKS</button>
-    </div>
-
-    <div class="pricing-strip">
-      <div><span>1 Folder</span><b>₹50</b></div>
-      <div><span>5 Folders</span><b>₹200</b></div>
-      <div><span>15 Folders</span><b>₹500</b></div>
-      <div><span>50 Folders</span><b>₹1,200</b></div>
-      <div class="best"><span>All 105 Folders</span><b>₹1,999</b></div>
-    </div>
-
-    <div class="catalog-grid">
-      <div class="picker-box">
-        <div class="toolbar">
-          <input id="search" type="search" placeholder="Search GTA 01 – GTA 105...">
-          <div class="toolbar-btns">
-            <button type="button" id="selectAll">ALL 105</button>
-            <button type="button" id="clearAll">CLEAR</button>
-          </div>
+      <div class="merged-col merged-divider">
+        <div class="panel-title"><span>YOUR SELECTION</span><span class="live-dot"></span></div>
+        <div class="cart-big opt1-big"><b id="selectedNum">0</b><span>FOLDERS<br>SELECTED</span></div>
+        <div class="opt1-metrics">
+          <div class="opt1-metric"><span>TOTAL VIDEOS</span><b id="selectedSize">0 GB</b></div>
+          <div class="opt1-metric accent"><span>ESTIMATED TOTAL</span><b id="estimatedTotal">—</b></div>
         </div>
-        <div class="folder-grid" id="folderGrid"></div>
+        <p class="pricing-note opt1-note" id="pricingNote">Select folders to see your total.</p>
+        <button class="checkout-btn" id="reviewOrder" type="button" disabled>Proceed</button>
+        <p class="private-note opt1-private">♥ <b>KEEP IT PERSONAL</b> — Please don't share your purchased folder links with anyone.</p>
       </div>
+    </div>
+  </div>
+  <div class="catalog-private-strip" id="private-access">
+    <div class="catalog-private-copy">
+      <strong>Want Dark videos and stuff??</strong>
+      <span>Join our EXCLUSIVE MEMBERSHIP Channel, watch some previews, and directly CHAT with ADMIN to buy those folders.</span>
+    </div>
+    <div class="catalog-private-actions">
+      <a class="catalog-private-vip" href="https://t.me/lustylailabot?start=vip" target="_blank" rel="noopener noreferrer">JOIN EXCLUSIVE MEMBERSHIP</a>
+    </div>
+  </div>
+</section>
 
-      <aside class="summary-box">
-        <span class="kicker">YOUR ORDER</span>
-        <div class="summary-stats">
-          <div><small>FOLDERS</small><b id="countVal">0</b></div>
-          <div><small>VIDEOS</small><b id="videosVal">0 Videos</b></div>
-          <div class="accent"><small>TOTAL</small><b id="priceVal">—</b></div>
-        </div>
-        <p class="slab-note" id="slabNote">Select at least 1 folder.</p>
-        <button type="button" class="btn-primary full" id="proceedBtn" disabled>COPY &amp; ORDER ON TELEGRAM</button>
-        <p class="personal-note">♥ Keep purchased links personal — do not share.</p>
-      </aside>
-    </div>
-  </section>
-
-  <!-- Proofs Section -->
-  <section class="section reveal" id="proofs">
-    <div class="section-head">
-      <div>
-        <span class="kicker">VERIFIED ACTIVITY</span>
-        <h2>RECENT <i>PROOFS</i></h2>
-      </div>
-      <span class="badge-pill">LIVE ORDERS</span>
-    </div>
-    <div class="proof-grid">
-      <button type="button" class="proof-card" data-media="sale.png" data-type="image" data-title="PROOF 01"><img src="sale.png" alt="Proof 1"><span>PROOF 01</span></button>
-      <button type="button" class="proof-card" data-media="sale2.png" data-type="image" data-title="PROOF 02"><img src="sale2.png" alt="Proof 2"><span>PROOF 02</span></button>
-      <button type="button" class="proof-card" data-media="sale3.png" data-type="image" data-title="PROOF 03"><img src="sale3.png" alt="Proof 3"><span>PROOF 03</span></button>
-      <button type="button" class="proof-card" data-media="sale4.png" data-type="image" data-title="PROOF 04"><img src="sale4.png" alt="Proof 4"><span>PROOF 04</span></button>
-      <button type="button" class="proof-card" data-media="sale.mp4" data-type="video" data-title="VIDEO PROOF"><video src="sale.mp4" muted playsinline autoplay loop preload="metadata"></video><span>VIDEO PROOF</span></button>
-    </div>
-  </section>
+<section class="sales-section section-wrap" id="recent">
+  <div class="section-heading"><div><span class="eyebrow">THE LATEST UPDATES</span><h2>Recent <i>memberships &amp; folders purchased.</i></h2></div><span class="heading-note">MEMBER ORDER PROOFS</span></div>
+  <div class="sales-grid">
+    <a class="gallery-open" href="sale.png" data-gallery="sales" data-index="0"><img src="sale.png" alt="Recent sale 1"><span>SALE / 01</span></a>
+    <a class="gallery-open" href="sale2.png" data-gallery="sales" data-index="1"><img src="sale2.png" alt="Recent sale 2"><span>SALE / 02</span></a>
+    <a class="gallery-open" href="sale3.png" data-gallery="sales" data-index="2"><img src="sale3.png" alt="Recent sale 3"><span>SALE / 03</span></a>
+    <a class="gallery-open" href="sale4.png" data-gallery="sales" data-index="3"><img src="sale4.png" alt="Recent sale 4"><span>SALE / 04</span></a>
+    <a class="gallery-open sales-video-card" href="sale.mp4" data-gallery="sales" data-index="4"><video class="gallery-video-thumb" src="sale.mp4" muted playsinline autoplay loop preload="metadata"></video><span class="video-preview-badge">▶ VIDEO</span><span>SALE VIDEO</span></a>
+  </div>
+</section>
 </main>
 
-<footer class="footer">
-  <span>LUSTY LAILA · 18+ ONLY · DIRECT DRIVE DELIVERY</span>
-  <a href="https://t.me/lustylailabot" target="_blank" rel="noopener noreferrer">@lustylailabot</a>
-</footer>
+<footer id="footer"><a class="logo small-logo" href="#home"><span class="logo-symbol">L<span>L</span></span><span>LUSTY<em>LAILA</em></span></a><p>PRIVATE COLLECTION <b>·</b> EXCLUSIVE FOLDERS <b>·</b> KEEP IT PERSONAL</p><span>© LUSTY LAILA</span></footer>
 
-<!-- Order Summary Modal -->
-<div class="modal" id="orderModal" aria-hidden="true">
-  <div class="modal-card">
-    <button type="button" class="modal-close" data-close="orderModal">×</button>
-    <span class="kicker" id="orderIdBadge">ORDER READY</span>
-    <h2>ORDER <i>SUMMARY</i></h2>
-    <div class="order-list" id="orderList"></div>
-    <div class="order-meta">
-      <span id="orderSummaryText">0 folders · 0 Videos</span>
-      <b id="orderTotalText">₹0</b>
+<!-- Support popup -->
+<div class="modal" id="supportModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle"><div class="modal-card support-modal-card">
+  <button class="modal-close" data-close="supportModal" aria-label="Close support popup">×</button>
+  <span class="eyebrow">QUICK STEP-BY-STEP GUIDE</span>
+  <h2 id="supportModalTitle">Watch the guide to get started <i>easily.</i></h2>
+  <div class="support-video-list">
+    <div class="support-video-item">
+      <h3>HOW TO GET EXCLUSIVE TELEGRAM CHANNEL MEMBERSHIP</h3>
+      <video class="support-help-video" id="supportHelpVideo" src="help.mp4" controls controlsList="nodownload noremoteplayback" muted playsinline preload="metadata"></video>
     </div>
-    <a class="btn-primary full" id="telegramOrderLink" href="https://t.me/lustylailabot?start=folders" target="_blank" rel="noopener noreferrer">OPEN @LUSTYLAILABOT</a>
-    <small class="hint">Details are auto-copied. Paste and send in the bot.</small>
+    <div class="support-video-item">
+      <h3>HOW TO PURCHASE EXCLUSIVE FOLDERS</h3>
+      <video class="support-help-video" id="supportHelpVideo2" src="help2.mp4" controls controlsList="nodownload noremoteplayback" muted playsinline preload="metadata"></video>
+    </div>
   </div>
-</div>
+  <a class="modal-primary support-modal-button" href="https://t.me/lustylailabot" target="_blank" rel="noopener noreferrer">NEED MORE HELP? CHAT WITH US DIRECTLY</a>
+</div></div>
 
-<!-- Fast Full-Screen Folder Preview Modal -->
-<div class="modal" id="previewModal" aria-hidden="true">
-  <div class="modal-card preview-card">
-    <div class="preview-head">
-      <div>
-        <span class="kicker" id="previewMeta">01 / 105</span>
-        <h2 id="previewTitle">GTA 01</h2>
+
+<!-- Single guide video popup (for Membership / Folders buttons) -->
+<div class="modal" id="singleGuideModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="singleGuideTitle"><div class="modal-card support-modal-card single-guide-card">
+  <button class="modal-close" data-close="singleGuideModal" aria-label="Close guide video">×</button>
+  <span class="eyebrow">VIDEO GUIDE</span>
+  <h2 id="singleGuideTitle">HOW TO GET STARTED</h2>
+  <video class="support-help-video" id="singleGuideVideo" controls controlsList="nodownload noremoteplayback" playsinline preload="metadata"></video>
+</div></div>
+
+<!-- Folder Image Preview Modal (CATEGORY/catN.jpg) -->
+<div class="modal fp-fullscreen-modal" id="folderPreviewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="folderPreviewTitle">
+  <div class="modal-card folder-preview-card fp-fullscreen-card">
+    <div class="fp-header">
+      <div class="fp-head-text">
+        <span class="eyebrow" id="folderPreviewMeta">FOLDER 01 / 105</span>
+        <h2 class="fp-title-row"><span id="folderPreviewTitle">GTA 01</span> <small class="fp-video-badge" id="folderPreviewVideos">100 Videos</small></h2>
       </div>
-      <button type="button" class="modal-close" data-close="previewModal">×</button>
+      <button class="modal-close fp-close-btn" id="fpBackToListBtn" data-close="folderPreviewModal" aria-label="Close preview and return to folder list">×</button>
     </div>
-    <div class="preview-stage">
-      <img id="previewImgA" class="preview-layer active" src="" alt="Folder preview" decoding="sync">
-      <img id="previewImgB" class="preview-layer" src="" alt="Folder preview" decoding="sync">
+    <div class="folder-preview-stage fp-auto-stage" id="folderPreviewStage">
+      <img id="folderPreviewImg" src="" alt="Folder preview" />
+      <div class="fp-loading-pill" id="fpLoadingPill" hidden>Loading…</div>
     </div>
-    <div class="preview-actions">
-      <button type="button" class="btn-secondary" id="prevFolder">‹ PREV</button>
-      <button type="button" class="btn-primary" id="togglePreviewSelect">SELECT</button>
-      <button type="button" class="btn-secondary" id="nextFolder">NEXT ›</button>
-      <button type="button" class="btn-done" id="previewDoneBtn">DONE ✓</button>
+    <div class="fp-bottom-dock">
+      <div class="folder-preview-nav">
+        <button type="button" class="fp-nav-btn" id="fpPrevBtn">‹ PREVIOUS</button>
+        <button type="button" class="fp-select-btn" id="fpSelectBtn">SELECT</button>
+        <button type="button" class="fp-nav-btn" id="fpNextBtn">NEXT ›</button>
+      </div>
+      <div class="fp-mini-cart" id="fpMiniCart" aria-live="polite">
+        <div class="fp-mini-cart-top">
+          <div class="fp-mini-cart-stats">
+            <span><small>FOLDERS</small><b id="fpCartCount">0</b></span>
+            <span><small>VIDEOS</small><b id="fpCartVideos">0 Videos</b></span>
+            <span class="accent"><small>TOTAL</small><b id="fpCartAmount">₹0</b></span>
+          </div>
+          <button type="button" class="fp-done-btn" id="fpDoneBtn">DONE ✓</button>
+        </div>
+        <div class="fp-mini-cart-names" id="fpCartNames">No folders selected yet.</div>
+      </div>
     </div>
   </div>
 </div>
-
-<!-- Guide / Media Modal -->
-<div class="modal" id="mediaModal" aria-hidden="true">
-  <div class="modal-card media-card">
-    <button type="button" class="modal-close" data-close="mediaModal">×</button>
-    <h2 id="mediaTitle">PREVIEW</h2>
-    <img id="mediaImg" src="" alt="Preview" hidden>
-    <video id="mediaVideo" controls playsinline preload="metadata" hidden></video>
+<!-- Step 1: order review popup -->
+<div class="modal" id="folderPickerModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="folderPickerTitle">
+  <div class="modal-card folder-picker-card">
+    <button class="modal-close" data-close="folderPickerModal" aria-label="Close folder selection">×</button>
+    <span class="eyebrow">105 FOLDERS · 160+ GB</span>
+    <h2 id="folderPickerTitle">Select your <i>folders.</i></h2>
+    <div class="catalog-toolbar">
+      <div class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Find a folder by number or name"></div>
+      <div class="bulk-actions"><button id="selectAll" type="button">SELECT ALL 105</button><button id="clearSelection" type="button">REMOVE ALL</button></div>
+    </div>
+    <div class="folder-grid" id="folderGrid"></div>
+    <div class="catalog-foot picker-summary-foot">
+      <div class="picker-summary-pills" aria-live="polite">
+        <div class="picker-pill">
+          <small>FOLDERS</small>
+          <b id="pickerFoldersCount">0</b>
+        </div>
+        <div class="picker-pill">
+          <small>TOTAL SIZE</small>
+          <b id="pickerSizeTotal">0 GB</b>
+        </div>
+        <div class="picker-pill accent">
+          <small>TOTAL PRICE</small>
+          <b id="pickerPriceTotal">₹0</b>
+        </div>
+      </div>
+      <button type="button" class="picker-done-btn" id="pickerDoneBtn">DONE ✓</button>
+    </div>
   </div>
 </div>
+<div class="modal" id="reviewModal" aria-hidden="true"><div class="modal-card">
+  <button class="modal-close" data-close="reviewModal">×</button>
+  <span class="eyebrow" id="reviewOrderBadge">ORDER REVIEW · READY FOR TELEGRAM</span>
+  <h2>Your selected <i>folders.</i></h2>
+  <div class="modal-folder-list" id="modalFolderList"></div>
+  <div class="modal-total"><span id="reviewCount">0 folders</span><b id="reviewTotal">₹0</b></div>
+  <p class="modal-muted" id="reviewCopyHint">Tap below to copy your full folder list, size &amp; price, and open Telegram to complete payment.</p>
+  <a class="modal-primary final-link" id="toDetails" href="https://t.me/lustylailabot?start=folders" target="_blank" rel="noopener noreferrer">COPY DETAILS &amp; OPEN TELEGRAM</a>
+  <small class="modal-muted" id="reviewCopyStatus" style="display:block;margin-top:10px;text-align:center;">Paste the copied details into @lustylailabot and send.</small>
+</div></div>
 
-<script src="script.js?v=omen-clean-75"></script>
-</body>
-</html>
+<!-- Step 2: payment popup -->
+<div class="modal" id="paymentModal" aria-hidden="true"><div class="modal-card qr-gateway-card">
+  <button class="modal-close" data-close="paymentModal" aria-label="Close payment popup">×</button>
+  <h2 class="qr-gw-title">Scan QR and Pay</h2>
+  <div class="qr-gw-grid">
+    <div class="qr-gw-left">
+      <div class="qr-gw-box">
+        <span class="qr-gw-amount-label">AMOUNT</span>
+        <b class="qr-gw-amount">₹<span id="payAmount">50</span></b>
+        <div class="qr-gw-img-wrap">
+          <img src="upi.png" alt="UPI QR code">
+        </div>
+        <div class="qr-gw-order-id">Order ID: <b id="currentOrderId">SM-XXXXXX</b></div>
+        <div class="qr-gw-upi-apps" aria-label="Supported UPI apps">
+          <span class="upi-chip gpay">GPay</span>
+          <span class="upi-chip phonepe">PhonePe</span>
+          <span class="upi-chip paytm">Paytm</span>
+          <span class="upi-chip bhim">BHIM</span>
+        </div>
+        <p class="qr-gw-any-app">or any other UPI app</p>
+        <div class="qr-gw-upi-copy-row">
+          <span id="payUpi">santoshkumarkgg321@okhdfcbank</span>
+          <button id="copyUpi" type="button">COPY</button>
+        </div>
+      </div>
+    </div>
+    <div class="qr-gw-right">
+      <div class="qr-gw-timer-wrap">
+        <p class="qr-gw-timer-text">QR valid for <b id="qrTimer">05:00</b> minutes</p>
+        <div class="qr-gw-progress"><span id="qrProgressBar"></span></div>
+      </div>
+      <div class="qr-gw-auto-note">
+        <b>You'll be redirected automatically</b>
+        <span>Once payment is complete, you'll get direct Google Drive access.</span>
+      </div>
+      <div class="qr-gw-status-box" id="qrStatusBox" role="status" aria-live="polite">
+        <strong id="qrStatusTitle">Waiting for payment verification…</strong>
+        <span id="qrStatusSub">If you have already paid and weren't redirected automatically, tap below to copy your Order ID &amp; send it manually so our bot can verify your payment.</span>
+      </div>
+      <p class="qr-gw-warning">Do not hit back or close this screen until the transaction is complete</p>
+      <a class="upi-pay-btn qr-gw-pay-app" id="upiPay" href="#" role="button">PAY ₹<span id="upiPayAmount">50</span> WITH UPI APP</a>
+      <button class="modal-primary qr-gw-continue" id="sendOrderToTelegram" type="button">COPY ORDER ID &amp; CONTINUE</button>
+      <p class="qr-gw-foot">After payment, copy your Order ID &amp; continue to Telegram for direct Google Drive delivery.</p>
+    </div>
+  </div>
+</div></div>
+
+<!-- Handoff popup -->
+<div class="modal final-modal" id="finalModal" aria-hidden="true"><div class="modal-card final-card">
+  <button class="modal-close" data-close="finalModal" aria-label="Close popup">×</button>
+  <div class="success-mark">✓</div>
+  <span class="eyebrow">ORDER DETAILS COPIED</span>
+  <h2>One last <i>step.</i></h2>
+  <p id="telegramHandoffMessage">Your complete folder list, total size, and price have been copied. Open Telegram, paste them into the bot chat, and complete your payment there to receive your Google Drive links.</p>
+  <a class="modal-primary final-link" id="openTelegramBot" href="https://t.me/lustylailabot?start=folders" target="_blank" rel="noopener noreferrer">OPEN TELEGRAM CHAT</a>
+  <small>Tap the button above, paste the copied order details into @lustylailabot, and send.</small>
+</div></div>
+
+<div class="mobile-cart-bar" id="mobileCartBar" hidden aria-live="polite">
+  <div class="mobile-cart-info">
+    <strong id="mobileCartCount">0 folders</strong>
+    <span id="mobileCartMeta">0 GB · —</span>
+  </div>
+  <button type="button" class="mobile-cart-btn" id="mobileReviewBtn">Checkout</button>
+</div>
+</div>
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <button class="lightbox-arrow prev" id="lightboxPrev" aria-label="Previous image">‹</button>
+  <img id="lightboxImage" src="" alt="Expanded preview">
+  <video id="lightboxVideo" controls playsinline preload="metadata" hidden></video>
+  <button class="lightbox-arrow next" id="lightboxNext" aria-label="Next image">›</button>
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+<script>
+(function(){
+  var gate=document.getElementById('ageGate');
+  var btn=document.getElementById('confirmAdult');
+  var leave=document.getElementById('leaveSite');
+  function hideGate(){
+    try{sessionStorage.setItem('studyMaterialAdultConfirmed','yes');}catch(e){}
+    if(gate){gate.hidden=true;gate.style.display='none';gate.setAttribute('aria-hidden','true');}
+    document.body.classList.remove('age-locked');
+    document.body.style.overflow='';
+  }
+  try{if(sessionStorage.getItem('studyMaterialAdultConfirmed')==='yes')hideGate();}catch(e){}
+  if(btn)btn.addEventListener('click',function(e){e.preventDefault();hideGate();});
+  if(leave)leave.addEventListener('click',function(e){
+    e.preventDefault();
+    if(gate)gate.innerHTML='<div class="age-gate-card"><div class="age-gate-mark">18<span>+</span></div><h1>Access <i>restricted.</i></h1><p>This portal is strictly for adults aged 18 and above. You cannot continue.</p></div>';
+  });
+})();
+</script>
+<script src="script.js?v=omen-clean-73"></script>
+</body></html>
